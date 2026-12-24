@@ -1,19 +1,25 @@
 <x-app-layout>
-    <x-slot name="header">
+    {{-- <x-slot name="header">
         <h2 class="text-xl font-semibold leading-tight text-gray-800">
             {{ __('Store2') }}
         </h2>
-    </x-slot>
-    <!-- Single Page Header start -->
-    <div class="py-5 container-fluid page-header" style="padding-top: 0px !important;">
-        <h1 class="text-center text-white display-6">Shop</h1>
-        <ol class="mb-0 breadcrumb justify-content-center">
-            <li class="breadcrumb-item"><a href="#">Home</a></li>
-            <li class="breadcrumb-item"><a href="#">Pages</a></li>
-            <li class="text-white breadcrumb-item active">Shop</li>
-        </ol>
+    </x-slot> --}}
+
+    <!-- Page Header Start -->
+    <div class="container-fluid page-header wow fadeIn" data-wow-delay="0.1s">
+        <div class="container">
+            <h1 class="mb-3 display-3 animated slideInDown">{{ __('store.footer_order_history') }}</h1>
+            <nav aria-label="breadcrumb animated slideInDown">
+                <ol class="mb-0 breadcrumb">
+                    <li class="breadcrumb-item"><a class="text-body" href="{{ route('home') }}">Home</a></li>
+                    <li class="breadcrumb-item text-dark active" aria-current="page">{{ __('store.footer_order_history')
+                        }}
+                    </li>
+                </ol>
+            </nav>
+        </div>
     </div>
-    <!-- Single Page Header End -->
+    <!-- Page Header End -->
     <div class="py-12">
 
         <div class="mx-auto max-w-10xl sm:px-6 lg:px-12">
@@ -34,4 +40,4 @@
             </div>
         </div>
     </div>
-    </x-app-admin>
+</x-app-layout>

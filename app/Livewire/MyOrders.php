@@ -57,7 +57,7 @@ class MyOrders extends Component
                 // Mostrar un mensaje notificando que no puede eliminar
                 $this->dispatch('alert', [
                     'type' => 'warning',
-                    'message' => 'La orden tiene productos asociados y no puede eliminarse.',
+                    'message' => __('store.orden_no_eliminar'),
                 ]);
                 return;
             }
@@ -66,7 +66,7 @@ class MyOrders extends Component
 
             // Mostrar notificación de éxito con swal
             $this->dispatch('swal', [
-                'title' => '¡Orden eliminada!',
+                'title' => __('store.eliminado'),
                 'icon' => 'success',
                 'timer' => 2000,
             ]);
@@ -75,4 +75,15 @@ class MyOrders extends Component
             $this->dispatch('refreshOrders');
         }
     }
+
+
+    public function editOrder($orderId)
+    {
+        return redirect()->route('edit-order', ['orderId' => $orderId]);
+    }
+
+
+
 }
+
+

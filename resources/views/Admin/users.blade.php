@@ -14,9 +14,22 @@
     <div class="py-12">
         <div class="mx-auto max-w-10xl sm:px-6 lg:px-10">
             <div class="overflow-hidden bg-white shadow-xl sm:rounded-lg" style="padding: 3%;">
-                <h1>Users</h1>
+                <h1>{{ __('store.usuarios') }}</h1>
+                {{-- Botón para abrir el reporte (solo Admin) --}}
+                @role('Admin')
+                <div class="flex justify-end mb-4">
+                    <button type="button" onclick="Livewire.dispatch('open-vendedor-sales-modal')"
+                        class="px-4 py-2 text-white bg-green-600 rounded hover:bg-green-700">
+                        <i class="mr-1 fas fa-chart-line"></i>
+                        {{ __('Ventas por Vendedor') }}
+                    </button>
+                </div>
+                @endrole
                 {{-- @livewire('users') --}}
+                <livewire:add-user />
                 <livewire:user-table />
+                <livewire:assign-clients-modal />
+                <livewire:vendedor-sales-modal />
                 <div id="editModal"
                     class="fixed inset-0 flex items-center justify-center hidden bg-gray-600 bg-opacity-50">
                     <div class="p-4 bg-white rounded">
@@ -38,7 +51,7 @@
                         Swal.fire({
                         text: data[0].title,
                         icon: data[0].icon,
-                        confirmButtonText: 'Aceptar',
+                        confirmButtonText: '{{ __('store.btn_aceptar') }}',
                         timer:data[0].timer, // en milisegundos // Tiempo en milisegundos (5 segundos)
                         timerProgressBar: true, // Muestra la barra de progreso del tiempo
                         });
@@ -50,14 +63,14 @@
                     Livewire.on('verif_swal', function(data) {
 
                         Swal.fire({
-                            title: '¿Estás seguro?',
-                            text: '¡Esta acción no se puede revertir!',
+                            title: '{{ __('store.estas_seguro') }}',
+                            text: '{{ __('store.no_revertir') }}',
                             icon: 'warning',
                             showCancelButton: true,
                             confirmButtonColor: '#ef4444', // color rojo
                             cancelButtonColor: '#6b7280',   // color gris
-                            confirmButtonText: 'Sí, eliminar',
-                            cancelButtonText: 'Cancelar'
+                            confirmButtonText: '{{ __('store.si_eliminar') }}',
+                            cancelButtonText: '{{ __('store.btn_cancelar') }}'
                         }).then((result) => {
                             if (result.isConfirmed) {
                                 // Aquí ejecutas la acción de eliminación

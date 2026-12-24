@@ -16,6 +16,9 @@ final class VendorTable extends PowerGridComponent
 {
     public string $tableName = 'vendor-table-cl1r8n-table';
     public int $id_dell=0;
+    public string $sortField = 'updated_at';
+
+    public string $sortDirection = 'desc';
 
     protected $listeners = ['vendorAdded' => '$refresh'];
     public function setUp(): array
@@ -45,18 +48,19 @@ final class VendorTable extends PowerGridComponent
     {
         return PowerGrid::fields()
             ->add('id')
+            ->add('updated_at')
             ->add('created_at');
     }
 
     public function columns(): array
     {
         return [
-            Column::action('Action'),
-            Column::make('Name', 'name')
+            Column::action(__('store.acciones')),
+            Column::make(__('store.name'), 'name')
             ->editOnClick(hasPermission:true)
             ->sortable()
             ->searchable(),
-            Column::make('Created at', 'created_at')
+            Column::make(__('store.creado'), 'updated_at')
                 ->sortable()
                 ->searchable(),
 
@@ -93,7 +97,7 @@ final class VendorTable extends PowerGridComponent
                                 if ($v->products()->count() > 0) {
                                     // Mostrar alerta: no se puede eliminar
                                     $this->dispatch('swal', [
-                                        'title' => trans('Existen productos de este proovedor, por tanto no se puede eliminar.'), // agrega este mensaje en tu archivo de traducción
+                                        'title' => __('store.no_eliminar_tiene_productos_vendor'), // agrega este mensaje en tu archivo de traducción
                                         'icon' => 'warning',
                                         'timer' => 8000,
                                     ]);
@@ -104,21 +108,21 @@ final class VendorTable extends PowerGridComponent
                         $name = $v->name;
                         $v->delete();
                         $this->dispatch('swal', [
-                            'title' => trans('vendor.eliminado'),
+                            'title' => __('store.eliminado'),
                             'icon' => 'success',
                             'timer' => 3000,
                         ]);
                         $this->resetPage();
                     } else {
                         $this->dispatch('swal', [
-                            'title' => trans('vendor.noencontrado'),
+                            'title' => __('store.noencontrado'),
                             'icon' => 'warning',
                             'timer' => 3000,
                         ]);
                     }
         }else{
             $this->dispatch('swal', [
-                            'title' => trans('vendor.noencontrado'),
+                            'title' => __('store.noencontrado'),
                             'icon' => 'warning',
                             'timer' => 3000,
                         ]);
@@ -142,7 +146,7 @@ final class VendorTable extends PowerGridComponent
 
         } else {
             $this->dispatch('swal', [
-                'title' => trans('vendor.noencontrado'),
+                'title' => __('store.noencontrado'),
                 'icon' => 'warning',
                 'timer' => 3000,
             ]);

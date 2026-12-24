@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8" />
+
     <title>Invoice {{ $invoice->number }}</title>
 
 
@@ -91,6 +92,24 @@
         p {
             margin-bottom: 0px !important;
         }
+
+        /* Estilo para el aviso de 24 horas */
+        .disclaimer {
+            margin-top: 30px;
+            padding: 10px;
+
+            text-align: center;
+            font-size: 11px;
+            color: #333;
+            font-weight: bold;
+
+        }
+
+        .disclaimer-warning {
+            color: #333;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
     </style>
 
 
@@ -109,14 +128,23 @@
         </tr>
     </table>
 
+    @php
+    $order = $invoice->order;
+    $vendedor = $order->vendedor ?? null;
+    @endphp
+
+    {{-- ... tu bloque existente de datos del cliente ... --}}
+
+
+
     <!-- Datos de empresa y del invoice -->
     <table class="info" cellpadding="0" cellspacing="0">
         <tr>
             <td class="client-info" style="width: 60%;">
                 <p>Latin Flavors Distribution LLC</p>
-                <p>15600 Masha St</p>
+                <p>15600 Marsha St</p>
                 <p>Pflugerville, TX 78728</p>
-                <p>Office Phone: 8328979411</p>
+                <p>Office Phone: 7372978754</p>
                 <p>cubangroceries@gmail.com</p>
             </td>
             <td class="client-info client-info-right" style="width: 40%;">
@@ -124,8 +152,14 @@
                 <p><strong>Invoice Date:</strong> {{ $invoice->issued_date }}</p>
                 <p><strong>Payment Terms:</strong> Due On Receipt</p>
                 <p><strong>Invoice Due Date:</strong> {{ $invoice->issued_date }}</p>
-                <p><strong>Invoice Amount:</strong> {{ $invoice->total_amount }}</p>
-                <p><strong>Created By:</strong> Jose Alejandro Madrigal Monzon</p>
+                <p><strong>Invoice Amount:</strong> ${{ number_format($invoice->total_amount, 2) }}</p>
+                <p><strong>Created By:</strong> @if(Auth::check() && Auth::user()->hasAnyRole(['Admin', 'Vendedor',
+                    'Almacen'])) {{ Auth::user()->name }} @else Jose Alejandro Madrigal Monzon @endif</p>
+                @if($vendedor)
+                <p><strong>Vendedor:</strong> {{ $vendedor->name }} | {{ $vendedor->phone }}
+                </p>
+                @endif
+
             </td>
         </tr>
     </table>
@@ -137,11 +171,22 @@
                 <h3>Bill To:</h3>
                 {{ $invoice->order->company_name ? $invoice->order->company_name : $invoice->order->first_name .' '.
                 $invoice->order->last_name }}
+
             </td>
             <td class="client-info client-info-right" style="width: 40%;">
                 <h3>Ship To:</h3>
                 {{ $invoice->order->company_name ? $invoice->order->company_name : $invoice->order->first_name .' '.
                 $invoice->order->last_name }}
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="2">
+
+                <h3>Address:</h3>
+                <Address>{{ $invoice->order->address ? $invoice->order->address : $invoice->order->user->address }}
+                </Address>
+
             </td>
         </tr>
     </table>
@@ -159,10 +204,15 @@
                 <th>Total</th>
             </tr>
         </thead>
+        @php
+        $sortedDetails = $invoice->order->orderDetails->sortBy(function($detail) {
+        return $detail->product->name ?? '';
+        });
+        @endphp
         <tbody>
-            @foreach($invoice->order->orderDetails as $detail)
+            @foreach($sortedDetails as $detail)
             <tr>
-                <td>{{ $detail->product->sku ?? 'N/A' }}</td>
+                <td>{{ $detail->product->barcode ?? 'N/A' }}</td>
                 <td>{{ $detail->product->name }}</td>
                 <td>{{ $detail->quantity }}</td>
                 <td>{{ number_format($detail->unit_price, 2) }}</td>
@@ -175,20 +225,83 @@
 
     <!-- Total -->
     <div style="float: right;">
-        <table class="totals" style="margin-top:10px;">
+        <table class="totals" style="margin-top:10px;margin-bottom: 10px;">
+
             <tr>
                 <td>Subtotal:</td>
-                <td>{{ number_format($invoice->total_amount, 2) }}</td>
+                <td>@if($invoice->coupon_code) ${{ number_format(($invoice->order->discount_amount +
+                    $invoice->total_amount), 2) }} @else ${{
+                    number_format($invoice->total_amount, 2) }} @endif</td>
             </tr>
-            <!-- Puedes agregar impuestos si los tienes -->
+
+            @if($invoice->coupon_code)
+            <tr>
+                <td>Cupón:</td>
+                <td>{{ $invoice->coupon_code }}</td>
+            </tr>
+            <tr>
+                <td>Descuento:</td>
+                <td>${{ number_format($invoice->order->discount_amount, 2) }}</td>
+            </tr>
+            @endif
+
             <tr>
                 <td>Total:</td>
-                <td>{{ number_format($invoice->total_amount, 2) }}</td>
+                <td>${{ number_format($invoice->total_amount, 2) }}</td>
             </tr>
         </table>
     </div>
 
+    @if($invoice->order->productReplacements->isEmpty())
+    @else
+    <br>
+    <h3>Products Replacements:</h3>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Product </th>
+                <th>Product Name</th>
+                <th>Quantity</th>
+                <th>Reason</th>
 
+            </tr>
+        </thead>
+        @php
+        $sortedDetails = $invoice->order->productReplacements->sortBy(function($detail) {
+        return $detail->replacement_product->name ?? '';
+        });
+        @endphp
+        <tbody>
+            @foreach($sortedDetails as $detail)
+            <tr>
+                <td>{{ $detail->replacement_product->barcode ?? 'N/A' }}</td>
+                <td>{{ $detail->replacement_product->name }}</td>
+                <td>{{ $detail->quantity }}</td>
+                <td>{{ $detail->reason }}</td>
+
+            </tr>
+            @endforeach
+        </tbody>
+    </table>
+    @endif
+
+    <!-- AVISO DE 24 HORAS - Agregado al final -->
+    <div class="disclaimer" style="margin-top:10px;">
+        <p class="disclaimer-warning">
+            *****************************************************************************************************************************
+        </p>
+
+        <p style="color: #666; font-size: 12px; font-weight: bold;">
+            No reclamaciones después de 24 horas.
+
+        </p>
+        <p style="font-size: 12px; color: #666; margin-top: 5px;font-weight: bold;">
+            Claims are not allowed after 24 hours .
+        </p>
+        <p class="disclaimer-warning">
+            *****************************************************************************************************************************
+        </p>
+    </div>
 
 </body>
 

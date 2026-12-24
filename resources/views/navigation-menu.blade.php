@@ -1,35 +1,84 @@
-<nav x-data="{ open: false }" class="fixed top-0 z-50 w-full bg-white border-b border-gray-100">
+{{-- //navbar navbar-expand-lg navbar-light py-lg-0 px-lg-5 wow fadeIn
+fixed top-0 z-50 w-full bg-white border-b border-gray-100 wow fadeIn --}}
+
+<nav x-data="{ open: false }" id="nav_ray" class="z-50 w-full wow fadeIn navbar-light navbar-expand-lg">
     <!-- Primary Navigation Menu -->
     <div class="px-4 mx-auto max-w-10xl sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
             <div class="flex">
                 <!-- Logo -->
-                <div class="flex items-center shrink-0">
-                    <a href="{{ route('dashboard') }}">
+                <div class="flex items-center shrink-0 ">
+                    <a href="{{ route('home') }}" class="">
                         <x-application-mark class="block " />
 
                     </a>
                 </div>
 
+
+            </div>
+
+
+
+
+
+            <div class="hidden sm:flex sm:items-center sm:ms-6">
                 <!-- Navigation Links -->
-                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex" style="padding-right: 10px;">
                     {{-- <x-nav-link href="{{ route('dashboard') }}" :active="request()->routeIs('dashboard')">
                         {{ __('Store') }}
                     </x-nav-link> --}}
 
 
-                    @role('Admin')
+                    @hasanyrole('Admin|Vendedor|Almacen')
                     <x-nav-link href="{{ route('admin') }}" :active="request()->routeIs('admin')">
                         {{ __('Admin') }}
                     </x-nav-link>
-                    @endrole
+                    @endhasanyrole
+
+                    <x-nav-link href="{{ route('home') }}" :active="request()->routeIs('admin')">
+                        {{ __('store.home') }}
+                    </x-nav-link>
+
+
+                    @auth
+                    <x-nav-link href="{{ route('dashboard') }}" :active="request()->routeIs('admin')">
+                        {{ __('store.productos') }}
+                    </x-nav-link>
+
+                    @endauth
+
+
+
+                    <x-nav-link href="{{ route('about_us') }}" :active="request()->routeIs('admin')">
+                        {{ __('store.footer_about_us') }}
+                    </x-nav-link>
+
+                    <x-nav-link href="{{ route('contact') }}" :active="request()->routeIs('admin')">
+                        {{ __('store.contact') }}
+                    </x-nav-link>
+
+
+                    @auth
+
+
+
+                    @else
+
+                    <x-nav-link href="{{ route('login') }}" :active="request()->routeIs('admin')">
+                        {{ __('store.login') }}
+                    </x-nav-link>
+                    <x-nav-link href="{{ route('register') }}" :active="request()->routeIs('admin')">
+                        {{ __('store.register') }}
+                    </x-nav-link>
+
+                    @endauth
+
+
+
 
                 </div>
-            </div>
 
-
-
-            <div class="hidden sm:flex sm:items-center sm:ms-6">
+                @auth
                 <!-- Teams Dropdown -->
                 @if (Laravel\Jetstream\Jetstream::hasTeamFeatures())
                 <div class="relative ms-3">
@@ -51,10 +100,11 @@
 
                         <x-slot name="content">
                             <div class="w-60">
+                                {{--
                                 <!-- Team Management -->
                                 <div class="block px-4 py-2 text-xs text-gray-400">
                                     {{ __('Manage Team') }}
-                                </div>
+                                </div> --}}
 
                                 <!-- Team Settings -->
                                 <x-dropdown-link href="{{ route('teams.show', Auth::user()->currentTeam->id) }}">
@@ -85,9 +135,40 @@
                 </div>
                 @endif
 
+                <style>
+                    /* En un archivo CSS o en la sección de estilos */
+                    .flag-img {
+                        transition: filter 0.3s;
+                    }
+
+                    .flag-img.grayscale {
+                        filter: grayscale(100%);
+                    }
+
+                    .flag-img.grayscale:hover {
+                        filter: none;
+                    }
+                </style>
+
+                @endauth
+                <div style="display: flex; gap: 10px;">
+                    <a href="{{ route('change-lang', ['lang' => 'es']) }}" style="display:inline-block;">
+                        <img src="{{ asset('banderas/es.png') }}" alt="Español" width="24" height="16"
+                            class="flag-img {{ app()->getLocale() != 'es' ? 'grayscale' : '' }}">
+                    </a>
+                    <a href="{{ route('change-lang', ['lang' => 'en']) }}" style="display:inline-block;">
+                        <img src="{{ asset('banderas/en.png') }}" alt="English" width="24" height="16"
+                            class="flag-img {{ app()->getLocale() != 'en' ? 'grayscale' : '' }}">
+                    </a>
+                </div>
+                @auth
+
                 <!-- En la cabecera (o donde quieras el botón) -->
 
                 @livewire('cart')
+
+
+
 
 
                 <!-- En un lugar accesible para el modal (por ejemplo, en el main) -->
@@ -120,17 +201,18 @@
                         </x-slot>
 
                         <x-slot name="content">
+                            {{--
                             <!-- Account Management -->
                             <div class="block px-4 py-2 text-xs text-gray-400">
                                 {{ __('Manage Account') }}
-                            </div>
+                            </div> --}}
 
                             <x-dropdown-link href="{{ route('profile.show') }}">
-                                {{ __('Profile') }}
+                                {{ __('store.perfil') }}
                             </x-dropdown-link>
 
                             <x-dropdown-link href="{{ route('my-orders') }}">
-                                {{ __('My Orders') }}
+                                {{ __('store.mis_ordenes') }}
                             </x-dropdown-link>
 
                             @if (Laravel\Jetstream\Jetstream::hasApiFeatures())
@@ -146,16 +228,34 @@
                                 @csrf
 
                                 <x-dropdown-link href="{{ route('logout') }}" @click.prevent="$root.submit();">
-                                    {{ __('Log Out') }}
+                                    {{ __('store.cerrar_sesion') }}
                                 </x-dropdown-link>
                             </form>
                         </x-slot>
                     </x-dropdown>
                 </div>
+
+
+
+                @endauth
             </div>
 
             <!-- Hamburger -->
-            <div class="flex items-center -me-2 sm:hidden">
+            <div class="flex items-center space-x-2 -me-2 sm:hidden">
+
+                <div style="display: flex; gap: 10px;">
+                    <a href="{{ route('change-lang', ['lang' => 'es']) }}" style="display:inline-block;">
+                        <img src="{{ asset('banderas/es.png') }}" alt="Español" width="24" height="16"
+                            class="flag-img {{ app()->getLocale() != 'es' ? 'grayscale' : '' }}">
+                    </a>
+                    <a href="{{ route('change-lang', ['lang' => 'en']) }}" style="display:inline-block;">
+                        <img src="{{ asset('banderas/en.png') }}" alt="English" width="24" height="16"
+                            class="flag-img {{ app()->getLocale() != 'en' ? 'grayscale' : '' }}">
+                    </a>
+                </div>
+                @auth
+                @livewire('cart')
+                @endauth
                 <button @click="open = ! open"
                     class="inline-flex items-center justify-center p-2 text-gray-400 transition duration-150 ease-in-out rounded-md hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500">
                     <svg class="size-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
@@ -171,19 +271,44 @@
     </div>
 
     <!-- Responsive Navigation Menu -->
+
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
+
         <div class="pt-2 pb-3 space-y-1">
             {{-- <x-responsive-nav-link href="{{ route('dashboard') }}" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link> --}}
 
-            @role('Admin')
+            @auth
+            @hasanyrole('Admin|Vendedor|Almacen')
             <x-responsive-nav-link href="{{ route('admin') }}" :active="request()->routeIs('admin')">
                 {{ __('Admin') }}
             </x-responsive-nav-link>
             @endrole
+            @endauth
+
+            <x-responsive-nav-link href="{{ route('home') }}" :active="request()->routeIs('admin')">
+                {{ __('store.home') }}
+            </x-responsive-nav-link>
+
+            @auth
+            <x-responsive-nav-link href="{{ route('dashboard') }}" :active="request()->routeIs('admin')">
+                {{ __('store.productos') }}
+            </x-responsive-nav-link>
+            @endauth
+
+            <x-responsive-nav-link href="{{ route('about_us') }}" :active="request()->routeIs('admin')">
+                {{ __('store.footer_about_us') }}
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link href="{{ route('contact') }}" :active="request()->routeIs('admin')">
+                {{ __('store.contact') }}
+            </x-responsive-nav-link>
+
+
         </div>
 
+        @auth
         <!-- Responsive Settings Options -->
         <div class="pt-4 pb-1 border-t border-gray-200">
             <div class="flex items-center px-4">
@@ -203,11 +328,11 @@
             <div class="mt-3 space-y-1">
                 <!-- Account Management -->
                 <x-responsive-nav-link href="{{ route('profile.show') }}" :active="request()->routeIs('profile.show')">
-                    {{ __('Profile') }}
+                    {{ __('store.perfil') }}
                 </x-responsive-nav-link>
 
                 <x-responsive-nav-link href="{{ route('my-orders') }}">
-                    {{ __('My Orders') }}
+                    {{ __('store.mis_ordenes') }}
                 </x-responsive-nav-link>
 
                 @if (Laravel\Jetstream\Jetstream::hasApiFeatures())
@@ -222,7 +347,7 @@
                     @csrf
 
                     <x-responsive-nav-link href="{{ route('logout') }}" @click.prevent="$root.submit();">
-                        {{ __('Log Out') }}
+                        {{ __('store.cerrar_sesion') }}
                     </x-responsive-nav-link>
                 </form>
 
@@ -230,9 +355,9 @@
                 @if (Laravel\Jetstream\Jetstream::hasTeamFeatures())
                 <div class="border-t border-gray-200"></div>
 
-                <div class="block px-4 py-2 text-xs text-gray-400">
+                {{-- <div class="block px-4 py-2 text-xs text-gray-400">
                     {{ __('Manage Team') }}
-                </div>
+                </div> --}}
 
                 <!-- Team Settings -->
                 <x-responsive-nav-link href="{{ route('teams.show', Auth::user()->currentTeam->id) }}"
@@ -261,5 +386,16 @@
                 @endif
             </div>
         </div>
+        @else
+        <x-responsive-nav-link href="{{ route('login') }}" :active="request()->routeIs('admin')">
+            {{ __('store.login') }}
+        </x-responsive-nav-link>
+
+        <x-responsive-nav-link href="{{ route('register') }}" :active="request()->routeIs('admin')">
+            {{ __('store.register') }}
+        </x-responsive-nav-link>
+
+
+        @endauth
     </div>
 </nav>

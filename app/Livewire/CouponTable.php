@@ -18,6 +18,10 @@ final class CouponTable extends PowerGridComponent
     public int $id_dell=0;
     protected $listeners = ['couponAdded' => '$refresh'];
 
+    public string $sortField = 'updated_at';
+
+      public string $sortDirection = 'desc';
+
 
     public function setUp(): array
     {
@@ -52,31 +56,32 @@ final class CouponTable extends PowerGridComponent
             ->add('is_percentage', fn ($dish) => $dish->is_percentage ? 'Yes' : 'No')
             ->add('expires_at')
             ->add('expires_at_formatted', fn (Coupon $model) => Carbon::parse($model->expires_at)->format('d/m/Y'))
+            ->add('updated_at')
             ->add('created_at');
     }
 
     public function columns(): array
     {
         return [
-            Column::action('Action'),
-            Column::make('Code', 'code')
+            Column::action(__('store.acciones')),
+            Column::make(__('store.code'), 'code')
                 ->sortable()
                 ->searchable(),
 
-            Column::make('Discount amount', 'discount_amount')
+            Column::make(__('store.cant_descontar'), 'discount_amount')
                 ->sortable()
                 ->searchable(),
 
-            Column::make('Is percentage', 'is_percentage')
+            Column::make(__('store.es_porciento'), 'is_percentage')
                 ->sortable()
                 ->searchable(),
 
-            Column::make('Expires at',  'expires_at')
+            Column::make(__('store.expira_en'),  'expires_at')
                 ->sortable(),
 
 
 
-            Column::make('Created at', 'created_at')
+            Column::make(__('store.creado'), 'updated_at')
                 ->sortable()
                 ->searchable(),
 
@@ -103,21 +108,21 @@ final class CouponTable extends PowerGridComponent
                         $code = $coupon->code;
                         $coupon->delete();
                         $this->dispatch('swal', [
-                            'title' => trans('coupon.eliminado'),
+                            'title' => __('store.eliminado'),
                             'icon' => 'success',
                             'timer' => 3000,
                         ]);
                         $this->resetPage();
                     } else {
                         $this->dispatch('swal', [
-                            'title' => trans('coupon.noencontrado'),
+                            'title' => __('store.noencontrado'),
                             'icon' => 'warning',
                             'timer' => 3000,
                         ]);
                     }
         }else{
             $this->dispatch('swal', [
-                            'title' => trans('coupon.noencontrado'),
+                            'title' => __('store.noencontrado'),
                             'icon' => 'warning',
                             'timer' => 3000,
                         ]);
@@ -141,7 +146,7 @@ final class CouponTable extends PowerGridComponent
 
         } else {
             $this->dispatch('swal', [
-                'title' => trans('coupon.noencontrado'),
+                'title' => __('store.noencontrado'),
                 'icon' => 'warning',
                 'timer' => 3000,
             ]);

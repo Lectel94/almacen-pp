@@ -75,7 +75,7 @@
 /*** Topbar Start ***/
 .fixed-top {
     transition: 0.5s;
-    background: var(--bs-white);
+
     border: 0;
 }
 
@@ -186,7 +186,7 @@
     background-size: cover;
 }
 
-.carousel-item {
+/* .carousel-item {
     position: relative;
 }
 
@@ -220,7 +220,7 @@
 
 .carousel-control-prev {
     margin-left: 20px;
-}
+} */
 
 .page-header {
     position: relative;

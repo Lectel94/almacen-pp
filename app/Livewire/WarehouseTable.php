@@ -16,6 +16,9 @@ final class WarehouseTable extends PowerGridComponent
 {
     public string $tableName = 'warehouse-table-ihj2u1-table';
     public int $id_dell=0;
+    public string $sortField = 'updated_at';
+
+    public string $sortDirection = 'desc';
 
     protected $listeners = ['warehouseAdded' => '$refresh'];
     public function setUp(): array
@@ -46,19 +49,20 @@ final class WarehouseTable extends PowerGridComponent
         return PowerGrid::fields()
             ->add('id')
             ->add('name')
+            ->add('updated_at')
             ->add('created_at');
     }
 
     public function columns(): array
     {
         return [
-            Column::action('Action'),
-            Column::make('Name', 'name')
+            Column::action(__('store.acciones')),
+            Column::make(__('store.name'), 'name')
             ->editOnClick(hasPermission:true)
             ->sortable()
             ->searchable(),
 
-            Column::make('Created at', 'created_at')
+            Column::make(__('store.creado'), 'updated_at')
                 ->sortable()
                 ->searchable(),
 
@@ -104,7 +108,7 @@ final class WarehouseTable extends PowerGridComponent
             if ($warehouse->products()->count() > 0) {
                 // Mostrar alerta: no se puede eliminar
                 $this->dispatch('swal', [
-                    'title' => trans('Existen productos en este almacen, por tanto no se puede eliminar.'), // agrega este mensaje en tu archivo de traducción
+                    'title' => __('store.no_eliminar_tiene_productos_warehouse'), // agrega este mensaje en tu archivo de traducción
                     'icon' => 'warning',
                     'timer' => 8000,
                 ]);
@@ -115,7 +119,7 @@ final class WarehouseTable extends PowerGridComponent
             $warehouse->delete();
 
             $this->dispatch('swal', [
-                'title' => trans('warehouse.eliminado'),
+                'title' => __('store.eliminado'),
                 'icon' => 'success',
                 'timer' => 3000,
             ]);
@@ -124,7 +128,7 @@ final class WarehouseTable extends PowerGridComponent
         } else {
             // Almacen no encontrado
             $this->dispatch('swal', [
-                'title' => trans('warehouse.noencontrado'),
+                'title' => __('store.noencontrado'),
                 'icon' => 'warning',
                 'timer' => 3000,
             ]);
@@ -132,7 +136,7 @@ final class WarehouseTable extends PowerGridComponent
     } else {
         // ID inválido
         $this->dispatch('swal', [
-            'title' => trans('warehouse.noencontrado'),
+            'title' => __('store.noencontrado'),
             'icon' => 'warning',
             'timer' => 3000,
         ]);
@@ -155,7 +159,7 @@ final class WarehouseTable extends PowerGridComponent
 
         } else {
             $this->dispatch('swal', [
-                'title' => trans('warehouse.noencontrado'),
+                'title' => __('store.noencontrado'),
                 'icon' => 'warning',
                 'timer' => 3000,
             ]);

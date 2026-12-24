@@ -18,6 +18,11 @@ final class CategoryTable extends PowerGridComponent
 {
     public string $tableName = 'category-table-8dp3bj-table';
     use WithExport;
+
+    public string $sortField = 'updated_at';
+
+    public string $sortDirection = 'desc';
+
     protected $listeners = ['categoryAdded' => '$refresh'];
     public int $id_dell=0;
     public function setUp(): array
@@ -49,19 +54,20 @@ final class CategoryTable extends PowerGridComponent
     {
         return PowerGrid::fields()
             ->add('id')
-            ->add('created_at');
+            ->add('created_at')
+            ->add('updated_at');
     }
 
     public function columns(): array
     {
         return [
-            Column::action('Action'),
-            Column::make('Name', 'name')
+            Column::action(__('store.acciones')),
+            Column::make(__('store.name'), 'name')
             ->editOnClick(hasPermission:true)
             ->sortable()
             ->searchable(),
 
-            Column::make('Created at', 'created_at')
+            Column::make(__('store.creado'), 'updated_at')
                 ->sortable()
                 ->searchable(),
 
@@ -97,7 +103,7 @@ final class CategoryTable extends PowerGridComponent
                                 if ($c->products()->count() > 0) {
                                     // Mostrar alerta: no se puede eliminar
                                     $this->dispatch('swal', [
-                                        'title' => trans('Existen productos en esta categoria, por tanto no se puede eliminar.'), // agrega este mensaje en tu archivo de traducción
+                                        'title' => __('store.no_eliminar_tiene_productos'), // agrega este mensaje en tu archivo de traducción
                                         'icon' => 'warning',
                                         'timer' => 8000,
                                     ]);
@@ -107,21 +113,21 @@ final class CategoryTable extends PowerGridComponent
                         $name = $c->name;
                         $c->delete();
                         $this->dispatch('swal', [
-                            'title' => trans('category.eliminado'),
+                            'title' => __('store.eliminado'),
                             'icon' => 'success',
                             'timer' => 3000,
                         ]);
                         $this->resetPage();
                     } else {
                         $this->dispatch('swal', [
-                            'title' => trans('category.noencontrado'),
+                            'title' => __('store.noencontrado'),
                             'icon' => 'warning',
                             'timer' => 3000,
                         ]);
                     }
         }else{
             $this->dispatch('swal', [
-                            'title' => trans('category.noencontrado'),
+                            'title' => __('store.noencontrado'),
                             'icon' => 'warning',
                             'timer' => 3000,
                         ]);
@@ -145,7 +151,7 @@ final class CategoryTable extends PowerGridComponent
 
         } else {
             $this->dispatch('swal', [
-                'title' => trans('category.noencontrado'),
+                'title' => __('store.noencontrado'),
                 'icon' => 'warning',
                 'timer' => 3000,
             ]);

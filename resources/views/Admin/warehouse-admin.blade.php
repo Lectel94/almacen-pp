@@ -8,7 +8,7 @@
     <div class="py-12">
         <div class="mx-auto max-w-10xl sm:px-6 lg:px-8">
             <div class="overflow-hidden bg-white shadow-xl sm:rounded-lg" style="padding: 3%;">
-                <h1>Warehouses</h1>
+                <h1>{{ __('store.almacenes') }}</h1>
                 <livewire:add-warehouse />
 
                 <livewire:warehouse-table />
@@ -34,7 +34,7 @@
                         Swal.fire({
                         text: data[0].title,
                         icon: data[0].icon,
-                        confirmButtonText: 'Aceptar',
+                        confirmButtonText: '{{ __('store.btn_aceptar') }}',
                         timer:data[0].timer, // en milisegundos // Tiempo en milisegundos (5 segundos)
                         timerProgressBar: true, // Muestra la barra de progreso del tiempo
                         });
@@ -46,14 +46,14 @@
                     Livewire.on('verif_swal', function(data) {
 
                         Swal.fire({
-                            title: '¿Estás seguro?',
-                            text: '¡Esta acción no se puede revertir!',
+                            title: '{{ __('store.estas_seguro') }}',
+                            text: '{{ __('store.no_revertir') }}',
                             icon: 'warning',
                             showCancelButton: true,
                             confirmButtonColor: '#ef4444', // color rojo
                             cancelButtonColor: '#6b7280',   // color gris
-                            confirmButtonText: 'Sí, eliminar',
-                            cancelButtonText: 'Cancelar'
+                            confirmButtonText: '{{ __('store.si_eliminar') }}',
+                            cancelButtonText: '{{ __('store.btn_cancelar') }}'
                         }).then((result) => {
                             if (result.isConfirmed) {
                                 // Aquí ejecutas la acción de eliminación

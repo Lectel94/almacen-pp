@@ -7,4 +7,4 @@
         fill="#6875F5" />
 </svg> --}}
 
-<img src="{{ asset('img/logo1.jpg') }}" alt="" style="width: 60px;height: 60px;display: block;">
+<img src="{{ asset('img/logo3.png') }}" alt="" style="width: 60px;height: 60px;display: block;">

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nuevo mensaje de contacto</title>
+    <title>{{ __('store.nuevo_mens_contacto') }}</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -44,13 +44,13 @@
 
 <body>
     <div class="container">
-        <h1>Nuevo mensaje de contacto</h1>
-        <p><strong>Nombre:</strong> {{ $name }}</p>
-        <p><strong>Correo electrónico:</strong> {{ $email }}</p>
-        <p><strong>Mensaje:</strong></p>
+        <h1>{{ __('store.nuevo_mens_contacto') }}</h1>
+        <p><strong>{{ __('store.name') }}:</strong> {{ $name }}</p>
+        <p><strong>{{ __('store.correo') }}:</strong> {{ $email }}</p>
+        <p><strong>{{ __('store.note') }}:</strong></p>
         <p>{{ $messageContent }}</p>
         <div class="footer">
-            Este mensaje fue enviado desde el formulario de contacto de tu sitio web.
+            {{ __('store.text_1_correo') }}
         </div>
     </div>
 </body>

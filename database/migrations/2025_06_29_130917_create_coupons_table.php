@@ -16,7 +16,7 @@ return new class extends Migration
         $table->string('code')->unique();
         $table->decimal('discount_amount', 8, 2); // Monto fijo de descuento
         $table->boolean('is_percentage')->default(false); // Si es porcentaje
-        $table->date('expires_at')->nullable(); // Fecha de expiración
+        $table->timestamp('expires_at')->nullable(); // Fecha de expiración
         $table->timestamps();
     });
     }

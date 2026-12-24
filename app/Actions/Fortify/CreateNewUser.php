@@ -22,6 +22,9 @@ class CreateNewUser implements CreatesNewUsers
         Validator::make($input, [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+            'business_name' => ['required','string','max:255'],
+            'address' => ['required','string','max:255'],
+            'phone' => ['required','string','max:20'],
             'password' => $this->passwordRules(),
             'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature() ? ['accepted', 'required'] : '',
         ])->validate();
@@ -29,6 +32,9 @@ class CreateNewUser implements CreatesNewUsers
          $user=User::create([
             'name' => $input['name'],
             'email' => $input['email'],
+            'business_name' => $input['business_name'],
+            'address' => $input['address'],
+            'phone' => $input['phone'],
             'password' => Hash::make($input['password']),
         ]);
 

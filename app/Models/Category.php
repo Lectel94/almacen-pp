@@ -2,10 +2,18 @@
 
 namespace App\Models;
 
+use App\Traits\Auditable;
 use Illuminate\Database\Eloquent\Model;
 
 class Category extends Model
 {
+
+     use Auditable;
+
+    protected $auditInclude = [
+        'name'
+    ];
+
     protected $fillable = [
         'name',
 
@@ -13,7 +21,7 @@ class Category extends Model
 
     public function getProductStockCountAttribute()
     {
-        return $this->products()->where('stock', '>', 0)->count();
+        return $this->products()->where('stock', '>', 0)->where('active', 1)->count();
     }
 
 

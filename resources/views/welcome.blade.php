@@ -1,1273 +1,377 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <title>Laravel</title>
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
-
-    <!-- Styles / Scripts -->
-    @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @else
-    <style>
-        /* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */
-        *,
-        :before,
-        :after {
-            --tw-border-spacing-x: 0;
-            --tw-border-spacing-y: 0;
-            --tw-translate-x: 0;
-            --tw-translate-y: 0;
-            --tw-rotate: 0;
-            --tw-skew-x: 0;
-            --tw-skew-y: 0;
-            --tw-scale-x: 1;
-            --tw-scale-y: 1;
-            --tw-pan-x: ;
-            --tw-pan-y: ;
-            --tw-pinch-zoom: ;
-            --tw-scroll-snap-strictness: proximity;
-            --tw-gradient-from-position: ;
-            --tw-gradient-via-position: ;
-            --tw-gradient-to-position: ;
-            --tw-ordinal: ;
-            --tw-slashed-zero: ;
-            --tw-numeric-figure: ;
-            --tw-numeric-spacing: ;
-            --tw-numeric-fraction: ;
-            --tw-ring-inset: ;
-            --tw-ring-offset-width: 0px;
-            --tw-ring-offset-color: #fff;
-            --tw-ring-color: rgb(59 130 246 / .5);
-            --tw-ring-offset-shadow: 0 0 #0000;
-            --tw-ring-shadow: 0 0 #0000;
-            --tw-shadow: 0 0 #0000;
-            --tw-shadow-colored: 0 0 #0000;
-            --tw-blur: ;
-            --tw-brightness: ;
-            --tw-contrast: ;
-            --tw-grayscale: ;
-            --tw-hue-rotate: ;
-            --tw-invert: ;
-            --tw-saturate: ;
-            --tw-sepia: ;
-            --tw-drop-shadow: ;
-            --tw-backdrop-blur: ;
-            --tw-backdrop-brightness: ;
-            --tw-backdrop-contrast: ;
-            --tw-backdrop-grayscale: ;
-            --tw-backdrop-hue-rotate: ;
-            --tw-backdrop-invert: ;
-            --tw-backdrop-opacity: ;
-            --tw-backdrop-saturate: ;
-            --tw-backdrop-sepia: ;
-            --tw-contain-size: ;
-            --tw-contain-layout: ;
-            --tw-contain-paint: ;
-            --tw-contain-style:
-        }
-
-        ::backdrop {
-            --tw-border-spacing-x: 0;
-            --tw-border-spacing-y: 0;
-            --tw-translate-x: 0;
-            --tw-translate-y: 0;
-            --tw-rotate: 0;
-            --tw-skew-x: 0;
-            --tw-skew-y: 0;
-            --tw-scale-x: 1;
-            --tw-scale-y: 1;
-            --tw-pan-x: ;
-            --tw-pan-y: ;
-            --tw-pinch-zoom: ;
-            --tw-scroll-snap-strictness: proximity;
-            --tw-gradient-from-position: ;
-            --tw-gradient-via-position: ;
-            --tw-gradient-to-position: ;
-            --tw-ordinal: ;
-            --tw-slashed-zero: ;
-            --tw-numeric-figure: ;
-            --tw-numeric-spacing: ;
-            --tw-numeric-fraction: ;
-            --tw-ring-inset: ;
-            --tw-ring-offset-width: 0px;
-            --tw-ring-offset-color: #fff;
-            --tw-ring-color: rgb(59 130 246 / .5);
-            --tw-ring-offset-shadow: 0 0 #0000;
-            --tw-ring-shadow: 0 0 #0000;
-            --tw-shadow: 0 0 #0000;
-            --tw-shadow-colored: 0 0 #0000;
-            --tw-blur: ;
-            --tw-brightness: ;
-            --tw-contrast: ;
-            --tw-grayscale: ;
-            --tw-hue-rotate: ;
-            --tw-invert: ;
-            --tw-saturate: ;
-            --tw-sepia: ;
-            --tw-drop-shadow: ;
-            --tw-backdrop-blur: ;
-            --tw-backdrop-brightness: ;
-            --tw-backdrop-contrast: ;
-            --tw-backdrop-grayscale: ;
-            --tw-backdrop-hue-rotate: ;
-            --tw-backdrop-invert: ;
-            --tw-backdrop-opacity: ;
-            --tw-backdrop-saturate: ;
-            --tw-backdrop-sepia: ;
-            --tw-contain-size: ;
-            --tw-contain-layout: ;
-            --tw-contain-paint: ;
-            --tw-contain-style:
-        }
-
-        *,
-        :before,
-        :after {
-            box-sizing: border-box;
-            border-width: 0;
-            border-style: solid;
-            border-color: #e5e7eb
-        }
-
-        :before,
-        :after {
-            --tw-content: ""
-        }
-
-        html,
-        :host {
-            line-height: 1.5;
-            -webkit-text-size-adjust: 100%;
-            -moz-tab-size: 4;
-            -o-tab-size: 4;
-            tab-size: 4;
-            font-family: Figtree, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", Segoe UI Symbol, "Noto Color Emoji";
-            font-feature-settings: normal;
-            font-variation-settings: normal;
-            -webkit-tap-highlight-color: transparent
-        }
-
-        body {
-            margin: 0;
-            line-height: inherit
-        }
-
-        hr {
-            height: 0;
-            color: inherit;
-            border-top-width: 1px
-        }
-
-        abbr:where([title]) {
-            -webkit-text-decoration: underline dotted;
-            text-decoration: underline dotted
-        }
-
-        h1,
-        h2,
-        h3,
-        h4,
-        h5,
-        h6 {
-            font-size: inherit;
-            font-weight: inherit
-        }
-
-        a {
-            color: inherit;
-            text-decoration: inherit
-        }
-
-        b,
-        strong {
-            font-weight: bolder
-        }
-
-        code,
-        kbd,
-        samp,
-        pre {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
-            font-feature-settings: normal;
-            font-variation-settings: normal;
-            font-size: 1em
-        }
-
-        small {
-            font-size: 80%
-        }
-
-        sub,
-        sup {
-            font-size: 75%;
-            line-height: 0;
-            position: relative;
-            vertical-align: baseline
-        }
-
-        sub {
-            bottom: -.25em
-        }
-
-        sup {
-            top: -.5em
-        }
-
-        table {
-            text-indent: 0;
-            border-color: inherit;
-            border-collapse: collapse
-        }
-
-        button,
-        input,
-        optgroup,
-        select,
-        textarea {
-            font-family: inherit;
-            font-feature-settings: inherit;
-            font-variation-settings: inherit;
-            font-size: 100%;
-            font-weight: inherit;
-            line-height: inherit;
-            letter-spacing: inherit;
-            color: inherit;
-            margin: 0;
-            padding: 0
-        }
-
-        button,
-        select {
-            text-transform: none
-        }
-
-        button,
-        input:where([type=button]),
-        input:where([type=reset]),
-        input:where([type=submit]) {
-            -webkit-appearance: button;
-            background-color: transparent;
-            background-image: none
-        }
-
-        :-moz-focusring {
-            outline: auto
-        }
-
-        :-moz-ui-invalid {
-            box-shadow: none
-        }
-
-        progress {
-            vertical-align: baseline
-        }
-
-        ::-webkit-inner-spin-button,
-        ::-webkit-outer-spin-button {
-            height: auto
-        }
-
-        [type=search] {
-            -webkit-appearance: textfield;
-            outline-offset: -2px
-        }
-
-        ::-webkit-search-decoration {
-            -webkit-appearance: none
-        }
-
-        ::-webkit-file-upload-button {
-            -webkit-appearance: button;
-            font: inherit
-        }
-
-        summary {
-            display: list-item
-        }
-
-        blockquote,
-        dl,
-        dd,
-        h1,
-        h2,
-        h3,
-        h4,
-        h5,
-        h6,
-        hr,
-        figure,
-        p,
-        pre {
-            margin: 0
-        }
-
-        fieldset {
-            margin: 0;
-            padding: 0
-        }
-
-        legend {
-            padding: 0
-        }
-
-        ol,
-        ul,
-        menu {
-            list-style: none;
-            margin: 0;
-            padding: 0
-        }
-
-        dialog {
-            padding: 0
-        }
-
-        textarea {
-            resize: vertical
-        }
-
-        input::-moz-placeholder,
-        textarea::-moz-placeholder {
-            opacity: 1;
-            color: #9ca3af
-        }
-
-        input::placeholder,
-        textarea::placeholder {
-            opacity: 1;
-            color: #9ca3af
-        }
-
-        button,
-        [role=button] {
-            cursor: pointer
-        }
-
-        :disabled {
-            cursor: default
-        }
-
-        img,
-        svg,
-        video,
-        canvas,
-        audio,
-        iframe,
-        embed,
-        object {
-            display: block;
-            vertical-align: middle
-        }
-
-        img,
-        video {
-            max-width: 100%;
-            height: auto
-        }
-
-        [hidden]:where(:not([hidden=until-found])) {
-            display: none
-        }
-
-        .absolute {
-            position: absolute
-        }
-
-        .relative {
-            position: relative
-        }
-
-        .-bottom-16 {
-            bottom: -4rem
-        }
-
-        .-left-16 {
-            left: -4rem
-        }
-
-        .-left-20 {
-            left: -5rem
-        }
-
-        .top-0 {
-            top: 0
-        }
-
-        .z-0 {
-            z-index: 0
-        }
-
-        .\!row-span-1 {
-            grid-row: span 1 / span 1 !important
-        }
-
-        .-mx-3 {
-            margin-left: -.75rem;
-            margin-right: -.75rem
-        }
-
-        .-ml-px {
-            margin-left: -1px
-        }
-
-        .ml-3 {
-            margin-left: .75rem
-        }
-
-        .mt-4 {
-            margin-top: 1rem
-        }
-
-        .mt-6 {
-            margin-top: 1.5rem
-        }
-
-        .flex {
-            display: flex
-        }
-
-        .inline-flex {
-            display: inline-flex
-        }
-
-        .table {
-            display: table
-        }
-
-        .grid {
-            display: grid
-        }
-
-        .\!hidden {
-            display: none !important
-        }
-
-        .hidden {
-            display: none
-        }
-
-        .aspect-video {
-            aspect-ratio: 16 / 9
-        }
-
-        .size-12 {
-            width: 3rem;
-            height: 3rem
-        }
-
-        .size-5 {
-            width: 1.25rem;
-            height: 1.25rem
-        }
-
-        .size-6 {
-            width: 1.5rem;
-            height: 1.5rem
-        }
-
-        .h-12 {
-            height: 3rem
-        }
-
-        .h-40 {
-            height: 10rem
-        }
-
-        .h-5 {
-            height: 1.25rem
-        }
-
-        .h-full {
-            height: 100%
-        }
-
-        .min-h-screen {
-            min-height: 100vh
-        }
-
-        .w-5 {
-            width: 1.25rem
-        }
-
-        .w-\[calc\(100\%_\+_8rem\)\] {
-            width: calc(100% + 8rem)
-        }
-
-        .w-auto {
-            width: auto
-        }
-
-        .w-full {
-            width: 100%
-        }
-
-        .max-w-2xl {
-            max-width: 42rem
-        }
-
-        .max-w-\[877px\] {
-            max-width: 877px
-        }
-
-        .flex-1 {
-            flex: 1 1 0%
-        }
-
-        .shrink-0 {
-            flex-shrink: 0
-        }
-
-        .transform {
-            transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
-        }
-
-        .cursor-default {
-            cursor: default
-        }
-
-        .resize {
-            resize: both
-        }
-
-        .grid-cols-2 {
-            grid-template-columns: repeat(2, minmax(0, 1fr))
-        }
-
-        .\!flex-row {
-            flex-direction: row !important
-        }
-
-        .flex-col {
-            flex-direction: column
-        }
-
-        .items-start {
-            align-items: flex-start
-        }
-
-        .items-center {
-            align-items: center
-        }
-
-        .items-stretch {
-            align-items: stretch
-        }
-
-        .justify-end {
-            justify-content: flex-end
-        }
-
-        .justify-center {
-            justify-content: center
-        }
-
-        .justify-between {
-            justify-content: space-between
-        }
-
-        .justify-items-center {
-            justify-items: center
-        }
-
-        .gap-2 {
-            gap: .5rem
-        }
-
-        .gap-4 {
-            gap: 1rem
-        }
-
-        .gap-6 {
-            gap: 1.5rem
-        }
-
-        .self-center {
-            align-self: center
-        }
-
-        .overflow-hidden {
-            overflow: hidden
-        }
-
-        .rounded-\[10px\] {
-            border-radius: 10px
-        }
-
-        .rounded-full {
-            border-radius: 9999px
-        }
-
-        .rounded-lg {
-            border-radius: .5rem
-        }
-
-        .rounded-md {
-            border-radius: .375rem
-        }
-
-        .rounded-sm {
-            border-radius: .125rem
-        }
-
-        .rounded-l-md {
-            border-top-left-radius: .375rem;
-            border-bottom-left-radius: .375rem
-        }
-
-        .rounded-r-md {
-            border-top-right-radius: .375rem;
-            border-bottom-right-radius: .375rem
-        }
-
-        .border {
-            border-width: 1px
-        }
-
-        .border-gray-300 {
-            --tw-border-opacity: 1;
-            border-color: rgb(209 213 219 / var(--tw-border-opacity, 1))
-        }
-
-        .bg-\[\#FF2D20\]\/10 {
-            background-color: #ff2d201a
-        }
-
-        .bg-gray-50 {
-            --tw-bg-opacity: 1;
-            background-color: rgb(249 250 251 / var(--tw-bg-opacity, 1))
-        }
-
-        .bg-white {
-            --tw-bg-opacity: 1;
-            background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1))
-        }
-
-        .bg-gradient-to-b {
-            background-image: linear-gradient(to bottom, var(--tw-gradient-stops))
-        }
-
-        .from-transparent {
-            --tw-gradient-from: transparent var(--tw-gradient-from-position);
-            --tw-gradient-to: rgb(0 0 0 / 0) var(--tw-gradient-to-position);
-            --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to)
-        }
-
-        .via-white {
-            --tw-gradient-to: rgb(255 255 255 / 0) var(--tw-gradient-to-position);
-            --tw-gradient-stops: var(--tw-gradient-from), #fff var(--tw-gradient-via-position), var(--tw-gradient-to)
-        }
-
-        .to-white {
-            --tw-gradient-to: #fff var(--tw-gradient-to-position)
-        }
-
-        .to-zinc-900 {
-            --tw-gradient-to: #18181b var(--tw-gradient-to-position)
-        }
-
-        .stroke-\[\#FF2D20\] {
-            stroke: #ff2d20
-        }
-
-        .object-cover {
-            -o-object-fit: cover;
-            object-fit: cover
-        }
-
-        .object-top {
-            -o-object-position: top;
-            object-position: top
-        }
-
-        .p-6 {
-            padding: 1.5rem
-        }
-
-        .px-2 {
-            padding-left: .5rem;
-            padding-right: .5rem
-        }
-
-        .px-3 {
-            padding-left: .75rem;
-            padding-right: .75rem
-        }
-
-        .px-4 {
-            padding-left: 1rem;
-            padding-right: 1rem
-        }
-
-        .px-6 {
-            padding-left: 1.5rem;
-            padding-right: 1.5rem
-        }
-
-        .py-10 {
-            padding-top: 2.5rem;
-            padding-bottom: 2.5rem
-        }
-
-        .py-16 {
-            padding-top: 4rem;
-            padding-bottom: 4rem
-        }
-
-        .py-2 {
-            padding-top: .5rem;
-            padding-bottom: .5rem
-        }
-
-        .pt-3 {
-            padding-top: .75rem
-        }
-
-        .text-center {
-            text-align: center
-        }
-
-        .font-sans {
-            font-family: Figtree, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", Segoe UI Symbol, "Noto Color Emoji"
-        }
-
-        .text-sm {
-            font-size: .875rem;
-            line-height: 1.25rem
-        }
-
-        .text-sm\/relaxed {
-            font-size: .875rem;
-            line-height: 1.625
-        }
-
-        .text-xl {
-            font-size: 1.25rem;
-            line-height: 1.75rem
-        }
-
-        .font-medium {
-            font-weight: 500
-        }
-
-        .font-semibold {
-            font-weight: 600
-        }
-
-        .leading-5 {
-            line-height: 1.25rem
-        }
-
-        .text-black {
-            --tw-text-opacity: 1;
-            color: rgb(0 0 0 / var(--tw-text-opacity, 1))
-        }
-
-        .text-black\/50 {
-            color: #00000080
-        }
-
-        .text-gray-500 {
-            --tw-text-opacity: 1;
-            color: rgb(107 114 128 / var(--tw-text-opacity, 1))
-        }
-
-        .text-gray-700 {
-            --tw-text-opacity: 1;
-            color: rgb(55 65 81 / var(--tw-text-opacity, 1))
-        }
-
-        .text-white {
-            --tw-text-opacity: 1;
-            color: rgb(255 255 255 / var(--tw-text-opacity, 1))
-        }
-
-        .underline {
-            text-decoration-line: underline
-        }
-
-        .antialiased {
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale
-        }
-
-        .shadow-\[0px_14px_34px_0px_rgba\(0\,0\,0\,0\.08\)\] {
-            --tw-shadow: 0px 14px 34px 0px rgba(0, 0, 0, .08);
-            --tw-shadow-colored: 0px 14px 34px 0px var(--tw-shadow-color);
-            box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)
-        }
-
-        .shadow-sm {
-            --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / .05);
-            --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);
-            box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)
-        }
-
-        .ring-1 {
-            --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
-            --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);
-            box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)
-        }
-
-        .ring-black {
-            --tw-ring-opacity: 1;
-            --tw-ring-color: rgb(0 0 0 / var(--tw-ring-opacity, 1))
-        }
-
-        .ring-gray-300 {
-            --tw-ring-opacity: 1;
-            --tw-ring-color: rgb(209 213 219 / var(--tw-ring-opacity, 1))
-        }
-
-        .ring-transparent {
-            --tw-ring-color: transparent
-        }
-
-        .ring-white {
-            --tw-ring-opacity: 1;
-            --tw-ring-color: rgb(255 255 255 / var(--tw-ring-opacity, 1))
-        }
-
-        .ring-white\/\[0\.05\] {
-            --tw-ring-color: rgb(255 255 255 / .05)
-        }
-
-        .drop-shadow-\[0px_4px_34px_rgba\(0\,0\,0\,0\.06\)\] {
-            --tw-drop-shadow: drop-shadow(0px 4px 34px rgba(0, 0, 0, .06));
-            filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)
-        }
-
-        .drop-shadow-\[0px_4px_34px_rgba\(0\,0\,0\,0\.25\)\] {
-            --tw-drop-shadow: drop-shadow(0px 4px 34px rgba(0, 0, 0, .25));
-            filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)
-        }
-
-        .filter {
-            filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)
-        }
-
-        .transition {
-            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-backdrop-filter;
-            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
-            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-backdrop-filter;
-            transition-timing-function: cubic-bezier(.4, 0, .2, 1);
-            transition-duration: .15s
-        }
-
-        .duration-150 {
-            transition-duration: .15s
-        }
-
-        .duration-300 {
-            transition-duration: .3s
-        }
-
-        .ease-in-out {
-            transition-timing-function: cubic-bezier(.4, 0, .2, 1)
-        }
-
-        .selection\:bg-\[\#FF2D20\] *::-moz-selection {
-            --tw-bg-opacity: 1;
-            background-color: rgb(255 45 32 / var(--tw-bg-opacity, 1))
-        }
-
-        .selection\:bg-\[\#FF2D20\] *::selection {
-            --tw-bg-opacity: 1;
-            background-color: rgb(255 45 32 / var(--tw-bg-opacity, 1))
-        }
-
-        .selection\:text-white *::-moz-selection {
-            --tw-text-opacity: 1;
-            color: rgb(255 255 255 / var(--tw-text-opacity, 1))
-        }
-
-        .selection\:text-white *::selection {
-            --tw-text-opacity: 1;
-            color: rgb(255 255 255 / var(--tw-text-opacity, 1))
-        }
-
-        .selection\:bg-\[\#FF2D20\]::-moz-selection {
-            --tw-bg-opacity: 1;
-            background-color: rgb(255 45 32 / var(--tw-bg-opacity, 1))
-        }
-
-        .selection\:bg-\[\#FF2D20\]::selection {
-            --tw-bg-opacity: 1;
-            background-color: rgb(255 45 32 / var(--tw-bg-opacity, 1))
-        }
-
-        .selection\:text-white::-moz-selection {
-            --tw-text-opacity: 1;
-            color: rgb(255 255 255 / var(--tw-text-opacity, 1))
-        }
-
-        .selection\:text-white::selection {
-            --tw-text-opacity: 1;
-            color: rgb(255 255 255 / var(--tw-text-opacity, 1))
-        }
-
-        .hover\:text-black:hover {
-            --tw-text-opacity: 1;
-            color: rgb(0 0 0 / var(--tw-text-opacity, 1))
-        }
-
-        .hover\:text-black\/70:hover {
-            color: #000000b3
-        }
-
-        .hover\:text-gray-400:hover {
-            --tw-text-opacity: 1;
-            color: rgb(156 163 175 / var(--tw-text-opacity, 1))
-        }
-
-        .hover\:text-gray-500:hover {
-            --tw-text-opacity: 1;
-            color: rgb(107 114 128 / var(--tw-text-opacity, 1))
-        }
-
-        .hover\:ring-black\/20:hover {
-            --tw-ring-color: rgb(0 0 0 / .2)
-        }
-
-        .focus\:z-10:focus {
-            z-index: 10
-        }
-
-        .focus\:border-blue-300:focus {
-            --tw-border-opacity: 1;
-            border-color: rgb(147 197 253 / var(--tw-border-opacity, 1))
-        }
-
-        .focus\:outline-none:focus {
-            outline: 2px solid transparent;
-            outline-offset: 2px
-        }
-
-        .focus\:ring:focus {
-            --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
-            --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);
-            box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)
-        }
-
-        .focus-visible\:ring-1:focus-visible {
-            --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
-            --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);
-            box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)
-        }
-
-        .focus-visible\:ring-\[\#FF2D20\]:focus-visible {
-            --tw-ring-opacity: 1;
-            --tw-ring-color: rgb(255 45 32 / var(--tw-ring-opacity, 1))
-        }
-
-        .active\:bg-gray-100:active {
-            --tw-bg-opacity: 1;
-            background-color: rgb(243 244 246 / var(--tw-bg-opacity, 1))
-        }
-
-        .active\:text-gray-500:active {
-            --tw-text-opacity: 1;
-            color: rgb(107 114 128 / var(--tw-text-opacity, 1))
-        }
-
-        .active\:text-gray-700:active {
-            --tw-text-opacity: 1;
-            color: rgb(55 65 81 / var(--tw-text-opacity, 1))
-        }
-
-        @media (min-width: 640px) {
-            .sm\:flex {
-                display: flex
-            }
-
-            .sm\:hidden {
-                display: none
-            }
-
-            .sm\:size-16 {
-                width: 4rem;
-                height: 4rem
-            }
-
-            .sm\:size-6 {
-                width: 1.5rem;
-                height: 1.5rem
-            }
-
-            .sm\:flex-1 {
-                flex: 1 1 0%
-            }
-
-            .sm\:items-center {
-                align-items: center
-            }
-
-            .sm\:justify-between {
-                justify-content: space-between
-            }
-
-            .sm\:pt-5 {
-                padding-top: 1.25rem
-            }
-        }
-
-        @media (min-width: 768px) {
-            .md\:row-span-3 {
-                grid-row: span 3 / span 3
-            }
-        }
-
-        @media (min-width: 1024px) {
-            .lg\:col-start-2 {
-                grid-column-start: 2
-            }
-
-            .lg\:h-16 {
-                height: 4rem
-            }
-
-            .lg\:max-w-7xl {
-                max-width: 80rem
-            }
-
-            .lg\:grid-cols-2 {
-                grid-template-columns: repeat(2, minmax(0, 1fr))
-            }
-
-            .lg\:grid-cols-3 {
-                grid-template-columns: repeat(3, minmax(0, 1fr))
-            }
-
-            .lg\:flex-col {
-                flex-direction: column
-            }
-
-            .lg\:items-end {
-                align-items: flex-end
-            }
-
-            .lg\:justify-center {
-                justify-content: center
-            }
-
-            .lg\:gap-8 {
-                gap: 2rem
-            }
-
-            .lg\:p-10 {
-                padding: 2.5rem
-            }
-
-            .lg\:pb-10 {
-                padding-bottom: 2.5rem
-            }
-
-            .lg\:pt-0 {
-                padding-top: 0
-            }
-
-            .lg\:text-\[\#FF2D20\] {
-                --tw-text-opacity: 1;
-                color: rgb(255 45 32 / var(--tw-text-opacity, 1))
-            }
-        }
-
-        .rtl\:flex-row-reverse:where([dir=rtl], [dir=rtl] *) {
-            flex-direction: row-reverse
-        }
-
-        @media (prefers-color-scheme: dark) {
-            .dark\:block {
-                display: block
-            }
-
-            .dark\:hidden {
-                display: none
-            }
-
-            .dark\:border-gray-600 {
-                --tw-border-opacity: 1;
-                border-color: rgb(75 85 99 / var(--tw-border-opacity, 1))
-            }
-
-            .dark\:bg-black {
-                --tw-bg-opacity: 1;
-                background-color: rgb(0 0 0 / var(--tw-bg-opacity, 1))
-            }
-
-            .dark\:bg-gray-800 {
-                --tw-bg-opacity: 1;
-                background-color: rgb(31 41 55 / var(--tw-bg-opacity, 1))
-            }
-
-            .dark\:bg-zinc-900 {
-                --tw-bg-opacity: 1;
-                background-color: rgb(24 24 27 / var(--tw-bg-opacity, 1))
-            }
-
-            .dark\:via-zinc-900 {
-                --tw-gradient-to: rgb(24 24 27 / 0) var(--tw-gradient-to-position);
-                --tw-gradient-stops: var(--tw-gradient-from), #18181b var(--tw-gradient-via-position), var(--tw-gradient-to)
-            }
-
-            .dark\:to-zinc-900 {
-                --tw-gradient-to: #18181b var(--tw-gradient-to-position)
-            }
-
-            .dark\:text-gray-300 {
-                --tw-text-opacity: 1;
-                color: rgb(209 213 219 / var(--tw-text-opacity, 1))
-            }
-
-            .dark\:text-gray-400 {
-                --tw-text-opacity: 1;
-                color: rgb(156 163 175 / var(--tw-text-opacity, 1))
-            }
-
-            .dark\:text-gray-600 {
-                --tw-text-opacity: 1;
-                color: rgb(75 85 99 / var(--tw-text-opacity, 1))
-            }
-
-            .dark\:text-white {
-                --tw-text-opacity: 1;
-                color: rgb(255 255 255 / var(--tw-text-opacity, 1))
-            }
-
-            .dark\:text-white\/50 {
-                color: #ffffff80
-            }
-
-            .dark\:text-white\/70 {
-                color: #ffffffb3
-            }
-
-            .dark\:ring-zinc-800 {
-                --tw-ring-opacity: 1;
-                --tw-ring-color: rgb(39 39 42 / var(--tw-ring-opacity, 1))
-            }
-
-            .dark\:hover\:text-gray-300:hover {
-                --tw-text-opacity: 1;
-                color: rgb(209 213 219 / var(--tw-text-opacity, 1))
-            }
-
-            .dark\:hover\:text-white:hover {
-                --tw-text-opacity: 1;
-                color: rgb(255 255 255 / var(--tw-text-opacity, 1))
-            }
-
-            .dark\:hover\:text-white\/70:hover {
-                color: #ffffffb3
-            }
-
-            .dark\:hover\:text-white\/80:hover {
-                color: #fffc
-            }
-
-            .dark\:hover\:ring-zinc-700:hover {
-                --tw-ring-opacity: 1;
-                --tw-ring-color: rgb(63 63 70 / var(--tw-ring-opacity, 1))
-            }
-
-            .dark\:focus\:border-blue-700:focus {
-                --tw-border-opacity: 1;
-                border-color: rgb(29 78 216 / var(--tw-border-opacity, 1))
-            }
-
-            .dark\:focus\:border-blue-800:focus {
-                --tw-border-opacity: 1;
-                border-color: rgb(30 64 175 / var(--tw-border-opacity, 1))
-            }
-
-            .dark\:focus-visible\:ring-\[\#FF2D20\]:focus-visible {
-                --tw-ring-opacity: 1;
-                --tw-ring-color: rgb(255 45 32 / var(--tw-ring-opacity, 1))
-            }
-
-            .dark\:focus-visible\:ring-white:focus-visible {
-                --tw-ring-opacity: 1;
-                --tw-ring-color: rgb(255 255 255 / var(--tw-ring-opacity, 1))
-            }
-
-            .dark\:active\:bg-gray-700:active {
-                --tw-bg-opacity: 1;
-                background-color: rgb(55 65 81 / var(--tw-bg-opacity, 1))
-            }
-
-            .dark\:active\:text-gray-300:active {
-                --tw-text-opacity: 1;
-                color: rgb(209 213 219 / var(--tw-text-opacity, 1))
-            }
-        }
-    </style>
-    @endif
-
-
-</head>
-
-<body class="font-sans antialiased">
-    <div class="bg-gray-50 text-black/50">
-
-
-
-        <div
-            class="relative min-h-screen flex flex-col items-center justify-center selection:bg-[#FF2D20] selection:text-white">
-            <div class="relative w-full max-w-2xl px-6 lg:max-w-7xl">
-                <header class="grid items-center grid-cols-1 gap-1 py-10 lg:grid-cols-1">
-                    {{-- <div class="flex lg:justify-center lg:col-start-2">
-
-                    </div> --}}
-                    @if (Route::has('login'))
-                    <nav class="flex justify-center flex-1 -mx-3">
-                        @auth
-                        <a href="{{ url('/dashboard') }}"
-                            class="btn btn-info rounded-md px-3 py-2 text-black ring-1 ring-transparent transition hover:text-black/70 focus:outline-none focus-visible:ring-[#FF2D20]">
-                            Go Store
-                        </a>
-                        @else
-                        <a href="{{ route('login') }}"
-                            class="rounded-md px-3 py-2 text-black ring-1 ring-transparent transition hover:text-black/70 focus:outline-none focus-visible:ring-[#FF2D20]">
-                            Log in
-                        </a>
-
-                        @if (Route::has('register'))
-                        <a href="{{ route('register') }}"
-                            class="rounded-md px-3 py-2 text-black ring-1 ring-transparent transition hover:text-black/70 focus:outline-none focus-visible:ring-[#FF2D20]">
-                            Register
-                        </a>
-                        @endif
-                        @endauth
-                    </nav>
-                    @endif
-                </header>
-
-                <main class="mt-12">
-                    <div class="flex justify-center flex-1 -mx-3">
-                        <a href="{{ url('/dashboard') }}">
-                            <img src="{{ asset('img/logo1.jpg') }}" alt=""
-                                style="width: 300px;height: 300px;display: block;">
-                        </a>
-
+<x-guest-layout>
+    <!-- Carousel Start -->
+    <div class="p-0 mb-5 container-fluid wow fadeIn" data-wow-delay="0.1s">
+        <div id="header-carousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img class="w-100" src="img/baner liquidos1.jpg" alt="Image">
+                    <div class="carousel-caption">
+                        <div class="container">
+                            <div class="row justify-content-start">
+                                <div class="col-lg-7">
+                                    <h1 class="mb-5 display-2 animated slideInDown">{{ __('store.tc_fandtra') }}
+                                    </h1>
+                                    <a href="{{ route('dashboard') }}"
+                                        class="btn btn-primary rounded-pill py-sm-3 px-sm-5">{{ __('store.productos')
+                                        }}</a>
+                                    {{-- <a href=""
+                                        class="btn btn-secondary rounded-pill py-sm-3 px-sm-5 ms-3">Services</a> --}}
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="flex justify-center flex-1 -mx-3">
-
-                        Warehouse PP
+                </div>
+                <div class="carousel-item">
+                    <img class="w-100" src="img/baner carnicos1.jpg" alt="Image">
+                    <div class="carousel-caption">
+                        <div class="container">
+                            <div class="row justify-content-start">
+                                <div class="col-lg-7">
+                                    <h1 class="mb-5 display-2 animated slideInDown">{{ __('store.tc_bestbusiness') }}
+                                    </h1>
+                                    <a href="{{ route('dashboard') }}"
+                                        class="btn btn-primary rounded-pill py-sm-3 px-sm-5">{{ __('store.productos')
+                                        }}</a>
+                                    {{-- <a href=""
+                                        class="btn btn-secondary rounded-pill py-sm-3 px-sm-5 ms-3">Services</a> --}}
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                </main>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#header-carousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#header-carousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </div>
+    <!-- Carousel End -->
 
-                <footer class="justify-center py-16 text-sm text-center text-black">
 
-                </footer>
+
+    <!-- About Start -->
+    <div class="py-5 container-xxl">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">
+                    <div class="p-5 overflow-hidden about-img position-relative pe-0">
+                        <img class="img-fluid w-100" src="img/about.jpg">
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
+                    <h1 class="mb-4 display-5">{{ __('store.about_start_titulo_es') }}</h1>
+                    <p class="mb-4">{{ __('store.about_start_descripcion_es') }}
+                    </p>
+                    <p><i class="fa fa-check text-primary me-3"></i>{{ __('store.about_start_puntos_1') }}</p>
+                    <p><i class="fa fa-check text-primary me-3"></i>{{ __('store.about_start_puntos_2') }}</p>
+                    <p><i class="fa fa-check text-primary me-3"></i>{{ __('store.about_start_puntos_3') }}</p>
+                    <p><i class="fa fa-check text-primary me-3"></i>{{ __('store.about_start_puntos_4') }}</p>
+                </div>
             </div>
         </div>
     </div>
-</body>
 
-</html>
+    <!-- Feature Start -->
+    <div class="py-6 my-5 container-fluid bg-light bg-icon">
+        <div class="container">
+            <div class="mx-auto mb-5 text-center section-header wow fadeInUp" data-wow-delay="0.1s"
+                style="max-width: 500px;">
+                <h1 class="mb-3 display-5">{{ __('store.nv_title') }}</h1>
+                <p>{{ __('store.nv_intro') }}</p>
+            </div>
+            <div class="row g-4">
+                <!-- Card 1: Sabores Auténticos -->
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="p-4 text-center bg-white h-100 p-xl-5">
+                        <div class="flex items-center justify-center w-16 h-16 mx-auto mb-4 bg-red-100 rounded-full">
+                            <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <h4 class="mb-3">{{ __('store.nv_authentic_flavors_title') }}</h4>
+                        <p class="mb-4">{{ __('store.nv_authentic_flavors_desc') }}</p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Calidad Premium -->
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="p-4 text-center bg-white h-100 p-xl-5">
+                        <div class="flex items-center justify-center w-16 h-16 mx-auto mb-4 bg-green-100 rounded-full">
+                            <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <h4 class="mb-3">{{ __('store.nv_premium_quality_title') }}</h4>
+                        <p class="mb-4">{{ __('store.nv_premium_quality_desc') }}</p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Entrega Puntual -->
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="p-4 text-center bg-white h-100 p-xl-5">
+                        <div class="flex items-center justify-center w-16 h-16 mx-auto mb-4 bg-blue-100 rounded-full">
+                            <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                            </svg>
+                        </div>
+                        <h4 class="mb-3">{{ __('store.timely_delivery_title') }}</h4>
+                        <p class="mb-4">{{ __('store.timely_delivery_text') }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Feature End -->
+
+
+
+    <livewire:new-products />
+
+    <!-- Product Start -->
+    <div class="py-5 container-xxl">
+        <div class="container">
+            <div class="row g-0 gx-5 align-items-end">
+                <div class="col-lg-6">
+                    <div class="mb-5 section-header text-start wow fadeInUp" data-wow-delay="0.1s"
+                        style="max-width: 500px;">
+                        <h1 class="mb-3 display-5">{{ __('store.our_products_title') }}</h1>
+                        <p>{{ __('store.our_products_description') }}
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+            <div class="tab-content">
+                <div id="tab-1" class="p-0 tab-pane fade show active">
+                    <div class="row g-4">
+                        @php
+                        $initialDelay = 0.0;
+                        @endphp
+                        @foreach ($t_ps as $i=>$p)
+                        @php
+                        $initialDelay = number_format($initialDelay + (0.1), 1, '.', '');
+                        @endphp
+                        <div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="{{ $initialDelay }}s">
+                            <div class="product-item">
+                                <div class="overflow-hidden bg-white position-relative">
+                                    <img class="img-fluid w-100"
+                                        src="{{ asset($p['p']['img'] ? 'storage/' .$p['p']['img'] : '/img/logo3.png') }}">
+                                    {{-- <div
+                                        class="top-0 px-3 py-1 m-4 text-white rounded bg-secondary position-absolute start-0">
+                                    </div> --}}
+                                </div>
+                                <div class="p-4 text-center">
+                                    <a class="mb-2 d-block h5" href="{{ route('dashboard') }}">{{ $p['p']['name'] }}</a>
+
+                                    @if(Auth::check())
+
+
+                                    <div class="d-flex justify-content-between flex-lg-wrap align-items-center">
+                                        @if($p['p']['has_offer'])
+                                        <div class="flex-wrap gap-2 d-flex align-items-center">
+                                            <!-- Precio original -->
+                                            <p class="mb-0 text-muted fs-6 text-decoration-line-through">
+                                                ${{ $p['p']['price_sin_oferta'] }}
+                                            </p>
+
+                                            <!-- Precio con oferta -->
+                                            <p class="mb-0 text-green-600 fs-5 fw-bold">
+                                                ${{ $p['p']['price'] }}
+                                            </p>
+
+                                            <!-- Badge con tooltip -->
+                                            <span class="badge bg-danger ms-2" data-bs-toggle="tooltip"
+                                                data-bs-placement="top"
+                                                title="{{ __('store.ahorras') }} ${{  number_format($p['p']['price_sin_oferta']  - $p['p']['price'], 2, '.', '') }}">
+                                                -{{ number_format((($p['p']['price_sin_oferta'] - $p['p']['price'] ) /
+                                                $p['p']['price_sin_oferta']) * 100, 0) }}%
+                                            </span>
+                                        </div>
+                                        @else
+                                        <p class="mb-0 text-green-600 fs-5 fw-bold">
+                                            ${{ number_format($p['p']['price_sin_oferta'] , 2, '.', '') }}
+                                        </p>
+                                        @endif
+                                    </div>
+                                    @endif
+
+                                    <div wire:key="by-product-rating-{{ $p['p']['id'] }}">
+                                        <!-- Componente Livewire -->
+                                        @livewire('product-rating', ['productId' => $p['p']['id'],'text'=>false],
+                                        key('product-rating-' .
+                                        $p['p']['id']))
+                                    </div>
+                                </div>
+                                <div class="d-flex border-top">
+                                    <small class="w-full py-2 text-center ">
+                                        <a class="text-body" href="{{ route('dashboard') }}"><i
+                                                class="fa fa-eye text-primary me-2"></i>{{ __('store.ver_detalles')
+                                            }}</a>
+                                    </small>
+
+                                </div>
+                            </div>
+                        </div>
+                        @endforeach
+
+
+
+                        <div class="text-center col-12 wow fadeInUp" data-wow-delay="0.1s">
+                            <a class="px-5 py-3 btn btn-primary rounded-pill" href="{{ route('dashboard') }}">{{
+                                __('store.vermas') }}</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Más pestañas aquí (similares a la primera) -->
+            </div>
+        </div>
+    </div>
+    @livewire('testimonial-form')
+    <!-- Product End -->
+
+    {{--
+    <!-- Visit Start -->
+    <div class="py-6 mt-5 container-fluid bg-primary bg-icon">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-md-7 wow fadeIn" data-wow-delay="0.1s">
+                    <h1 class="mb-3 text-white display-5">Conoce Nuestra Empresa</h1>
+                    <p class="mb-0 text-white">Descubre la pasión y dedicación que hay detrás de cada producto
+                        latino que ofrecemos. Visítanos y conoce más sobre nuestra misión de llevar auténticos
+                        sabores latinoamericanos a tu mesa.</p>
+                </div>
+                <div class="col-md-5 text-md-end wow fadeIn" data-wow-delay="0.5s">
+                    <a class="px-5 py-3 btn btn-lg btn-secondary rounded-pill" href="">Visítanos</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Visit End --> --}}
+
+    {{--
+    <!-- Testimonial Start -->
+    <div class="py-6 mb-5 container-fluid bg-light bg-icon">
+        <div class="container">
+            <div class="mx-auto mb-5 text-center section-header wow fadeInUp" data-wow-delay="0.1s"
+                style="max-width: 500px;">
+                <h1 class="mb-3 display-5">Opiniones de Clientes</h1>
+                <p>Descubre lo que nuestros clientes opinan sobre la calidad y autenticidad de nuestros productos
+                    latinos.</p>
+            </div>
+            <div class="owl-carousel testimonial-carousel wow fadeInUp" data-wow-delay="0.1s">
+                <div class="p-5 mt-4 bg-white testimonial-item position-relative">
+                    <i class="top-0 fa fa-quote-left fa-3x text-primary position-absolute start-0 mt-n4 ms-5"></i>
+                    <p class="mb-4">"Los productos tienen un sabor auténtico que me recuerda a la cocina de mi
+                        abuela. La calidad es excepcional y el servicio al cliente excelente."</p>
+                    <div class="d-flex align-items-center">
+                        <img class="flex-shrink-0 rounded-circle" src="img/testimonial-1.jpg" alt="María González">
+                        <div class="ms-3">
+                            <h5 class="mb-1">María González</h5>
+                            <span>Restaurante "Sabor Latino"</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-5 mt-4 bg-white testimonial-item position-relative">
+                    <i class="top-0 fa fa-quote-left fa-3x text-primary position-absolute start-0 mt-n4 ms-5"></i>
+                    <p class="mb-4">"Como chef, valoro mucho la autenticidad de los ingredientes. Estos productos
+                        latinos han elevado la calidad de mis platos y mis clientes notan la diferencia."</p>
+                    <div class="d-flex align-items-center">
+                        <img class="flex-shrink-0 rounded-circle" src="img/testimonial-2.jpg" alt="Carlos Rodríguez">
+                        <div class="ms-3">
+                            <h5 class="mb-1">Carlos Rodríguez</h5>
+                            <span>Chef Ejecutivo</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-5 mt-4 bg-white testimonial-item position-relative">
+                    <i class="top-0 fa fa-quote-left fa-3x text-primary position-absolute start-0 mt-n4 ms-5"></i>
+                    <p class="mb-4">"He probado muchos proveedores, pero la calidad y consistencia de estos
+                        productos latinos es incomparable. Mis clientes siempre preguntan por el secreto de mis
+                        platillos."</p>
+                    <div class="d-flex align-items-center">
+                        <img class="flex-shrink-0 rounded-circle" src="img/testimonial-4.jpg" alt="Ana Martínez">
+                        <div class="ms-3">
+                            <h5 class="mb-1">Ana Martínez</h5>
+                            <span>Dueña de Tienda Gourmet</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-5 mt-4 bg-white testimonial-item position-relative">
+                    <i class="top-0 fa fa-quote-left fa-3x text-primary position-absolute start-0 mt-n4 ms-5"></i>
+                    <p class="mb-4">"Como dueño de food truck, necesito ingredientes que destaquen en sabores intensos y
+                        auténticos. Estos productos latinos han sido un game-changer para mi negocio. Las salsas y
+                        condimentos tienen esa autenticidad que hace que mis tacos y arepas sean irresistibles para mis
+                        clientes."</p>
+                    <div class="d-flex align-items-center">
+                        <img class="flex-shrink-0 rounded-circle" src="img/testimonial-3.jpg"
+                            alt="Jorge Miguel - Dueño de Food Truck">
+                        <div class="ms-3">
+                            <h5 class="mb-1">Jorge Miguel</h5>
+                            <span>Dueño de "El Truck Auténtico"</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Testimonial End --> --}}
+
+    {{--
+    <!-- Blog Start -->
+    <div class="py-5 container-xxl">
+        <div class="container">
+            <div class="mx-auto mb-5 text-center section-header wow fadeInUp" data-wow-delay="0.1s"
+                style="max-width: 500px;">
+                <h1 class="mb-3 display-5">Blog y Recetas</h1>
+                <p>Descubre consejos, recetas auténticas y noticias sobre la rica gastronomía latinoamericana.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <img class="img-fluid" src="{{ asset('/img/f1min.jpg') }}" alt="Recetas Latinas">
+                    <div class="p-4 bg-light">
+                        <a class="mb-4 d-block h5 lh-base" href="">5 Recetas Auténticas con Productos Latinos</a>
+                        <div class="pt-4 text-muted border-top">
+                            <small class="me-3"><i class="fa fa-user text-primary me-2"></i>Chef
+                                Especializado</small>
+                            <small class="me-3"><i class="fa fa-calendar text-primary me-2"></i>15 Mar, 2023</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <img class="img-fluid" src="{{ asset('/img/f3min.jpg') }}" alt="Tradiciones Culinarias">
+                    <div class="p-4 bg-light">
+                        <a class="mb-4 d-block h5 lh-base" href="">La Importancia de Preservar las Tradiciones
+                            Culinarias</a>
+                        <div class="pt-4 text-muted border-top">
+                            <small class="me-3"><i class="fa fa-user text-primary me-2"></i>Antropólogo</small>
+                            <small class="me-3"><i class="fa fa-calendar text-primary me-2"></i>28 Feb, 2023</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                    <img class="img-fluid" src="{{ asset('/img/lfd-baner3.png') }}" alt="Beneficios Productos Latinos">
+                    <div class="p-4 bg-light">
+                        <a class="mb-4 d-block h5 lh-base" href="">Beneficios de Incorporar Productos Latinos en tu
+                            Menú</a>
+                        <div class="pt-4 text-muted border-top">
+                            <small class="me-3"><i class="fa fa-user text-primary me-2"></i>Nutricionista</small>
+                            <small class="me-3"><i class="fa fa-calendar text-primary me-2"></i>10 Ene, 2023</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Blog End -->
+    --}}
+
+
+</x-guest-layout>

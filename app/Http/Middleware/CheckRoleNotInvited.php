@@ -20,7 +20,7 @@ class CheckRoleNotInvited
             /*  auth()->logout(); */
              Auth::guard('web')->logout();
             // Redirige o muestra un error
-            return redirect('/login')->with('message', 'Debe esperar a que un administrador le asigne una categoría. Le notificaremos al correo con el cual se registró.');
+            return redirect('/login')->with('message', __('store.debe_esperar'));
         }
         return $next($request);
     }

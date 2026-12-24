@@ -11,13 +11,15 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
-    <link rel="icon" href="{{ asset('img/logo1.jpg') }}">
+    <link rel="icon" href="{{ asset('img/logo3.png') }}">
     <!-- Scripts -->
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <link rel="stylesheet" href="{{asset('/css/sweetalert2.min.css')}}">
     <link rel="stylesheet" href="{{asset('/css/sweetalert.min.css')}}">
+
+
 
 
     <!-- Styles -->
@@ -59,6 +61,8 @@
 
     <!-- En tu plantilla Blade, en la etiqueta <head> -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
 </body>
 
 </html>

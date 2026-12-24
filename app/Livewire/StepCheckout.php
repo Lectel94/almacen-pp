@@ -64,7 +64,7 @@ class StepCheckout extends Component
                     $product = Product::find($item['product_id']);
                     if ($product && $product->stock < $item['quantity']) {
                         $canProceed = false;
-                        $messages[] = "El producto {$product->name} solo tiene {$product->stock} unidades disponibles.";
+                        $messages[] = __('store.el_producto').$product->name. __('store.solo_tiene'). $product->stock. __('store.u_disponibles');
                     }
                 }
 
@@ -89,7 +89,7 @@ class StepCheckout extends Component
                 $product = $item['product'];
                 $quantity = $item['quantity'];
                 if ($product->stock < $quantity) {
-                    $messages[] = "El producto {$product->name} solo tiene {$product->stock} unidades disponibles.";
+                    $messages[] = __('store.el_producto').$product->name. __('store.solo_tiene'). $product->stock. __('store.u_disponibles');
                 }
             }
 
@@ -100,6 +100,17 @@ class StepCheckout extends Component
                 ]);
             }
         }
+
+        // Eliminar del carrito
+    public function removeFromCart($productId)
+    {
+        unset($this->cartItemsAux[$productId]);
+        $this->saveCart();
+        $this->loadCart();
+        $this->calculateSubtotal();
+        $this->calculateTotal();
+        $this->dispatch('updateCart');
+    }
 
     public function updateQuantity($productId, $quantity)
     {
@@ -139,7 +150,7 @@ class StepCheckout extends Component
             $this->dispatch('updateCart');
 
             $this->dispatch('swal', [
-                'title' => trans('Cantidad no disponible en Stock'),
+                'title' => __('store.no_hay_stock'),
                 'icon' => 'warning',
                 'timer' => 4000,
                 'quantity' => $product->stock,
@@ -190,42 +201,54 @@ class StepCheckout extends Component
                 'is_percentage' => $couponData['is_percentage'],
             ];
             $this->discountAmount = $couponData['amount'];
+            $this->couponCode = $couponData['code'];
         } else {
             $this->appliedCoupon = null;
             $this->discountAmount = 0;
+            $this->couponCode = null;
         }
     }
 
-    // Método para aplicar un cupón
+    // Aplica un cupón
     public function applyCoupon()
     {
         $coupon = Coupon::where('code', trim($this->couponCode))
             ->where(function($query) {
-                $query->whereNull('expires_at')->orWhere('expires_at', '>=', now());
+                $query->whereNull('expires_at')
+                      ->orWhere('expires_at', '>=', now());
             })->first();
 
         if ($coupon) {
-            $this->appliedCoupon = $coupon;
+            if (!$coupon->isValidFor(auth()->user(), $this->subtotal)) {
+                session()->flash('error', __('store.cupon_incorrecto'));
+                $this->discountAmount = 0;
+                $this->appliedCoupon = null;
+                session()->forget('coupon_discount');
+            }else{
+                $this->appliedCoupon = $coupon;
 
-            if ($coupon->is_percentage) {
-                $this->discountAmount = ($this->subtotal * $coupon->discount_amount) / 100;
-            } else {
-                $this->discountAmount = $coupon->discount_amount;
+                if ($coupon->is_percentage) {
+                    $this->discountAmount = ($this->subtotal * $coupon->discount_amount) / 100;
+                } else {
+                    $this->discountAmount = $coupon->discount_amount;
+                }
+
+                // Guardar en sesión
+                session()->put('coupon_discount', [
+                    'code' => $coupon->code,
+                    'amount' => $this->discountAmount,
+                    'is_percentage' => $coupon->is_percentage,
+                ]);
+
             }
 
-            // Guardar en sesión
-            session()->put('coupon_discount', [
-                'code' => $coupon->code,
-                'amount' => $this->discountAmount,
-                'is_percentage' => $coupon->is_percentage,
-            ]);
         } else {
-            session()->flash('error', 'Código de cupón inválido o expirado.');
+            session()->flash('error', __('store.cupon_incorrecto'));
             $this->discountAmount = 0;
             $this->appliedCoupon = null;
             session()->forget('coupon_discount');
         }
-        $this->calculateTotal();
+        $this->calculateTotal(); // actualiza total
     }
 
     // Método para quitar el cupón
@@ -238,18 +261,21 @@ class StepCheckout extends Component
         $this->calculateTotal();
     }
 
-    public function calculateTotal()
-    {
-        $this->total = max(0, $this->subtotal + $this->shippingCost - $this->discountAmount);
-    }
-
     public function calculateSubtotal()
     {
         $total = 0;
         foreach ($this->cartItemsAux as $item) {
-            $total += $item['product']->precio_por_rol * $item['quantity'];
+            //$total += $item['product']->precio_por_rol * $item['quantity'];
+            $total += number_format($item['product']->precio_por_rol,2,'.', '') * $item['quantity'];
         }
         $this->subtotal = $total;
+    }
+
+    // Calcula total final
+    public function calculateTotal()
+    {
+        //$this->total = max(0, $this->subtotal + $this->shippingCost - $this->discountAmount);
+        $this->total = number_format( ($this->subtotal + $this->shippingCost - number_format($this->discountAmount,2,'.', '')),2,'.', '');
     }
 
 
@@ -290,24 +316,54 @@ class StepCheckout extends Component
         $order->status_id = 1; // Puedes establecer otros estados si quieres
         $order->save();
         $order->number =  "LFD-".$order->id;
+
+        $order->coupon_code = $this->appliedCoupon ? $this->appliedCoupon->code : null;
+        $order->discount_amount = $this->appliedCoupon ? $this->discountAmount : null;
+
+
         $order->save();
 
-        // Guardar los artículos del pedido
+        $coupon = Coupon::where('code', $this->couponCode)->first();
+        if ($coupon) {
+            $coupon->recordUsage(
+                user: auth()->user(),
+                order: $order, // Asumiendo que $order es la orden recién creada
+                discountAmount: $this->discountAmount,
+                purchaseAmount: $this->subtotal
+            );
+        }
+
+
+        // Guardar los artículos del pedido (CON costo histórico)
         foreach ($this->cartItemsAux as $item) {
+            $product = $item['product'];
+            $unitPrice = (float) $product->precio_por_rol;
+            $quantity  = $item['quantity'];
+            $costUnit  = (float) ($product->cost_unit ?? 0);
+
             OrderDetail::create([
-                'order_id' => $order->id,
-                'product_id' => $item['product']->id,
-                'quantity' => $item['quantity'],
-                'unit_price' => $item['product']->precio_por_rol,
-                'total_price' => $item['product']->precio_por_rol * $item['quantity'],
+                'order_id'    => $order->id,
+                'product_id'  => $product->id,
+                'quantity'    => $quantity,
+                'unit_price'  => $unitPrice,
+                'total_price' => $unitPrice * $quantity,
+
+                // ✅ Costo histórico
+                'cost_unit'   => $costUnit,
+                'cost_total'  => $costUnit * $quantity,
             ]);
         }
 
         // Recalcular stocks
         foreach ($this->cartItemsAux as $item) {
-            $product = $item['product'];
+
+            $p = $item['product'];
+
+            $p->updateStock($item['quantity'], 'salida', 'Orden: '.$order->number. ' Usuario: '.$order->user->name);
+
+            /* $product = $item['product'];
             $product->stock -= $item['quantity']; // Descarta las unidades compradas
-            $product->save();
+            $product->save(); */
         }
 
 
@@ -316,13 +372,18 @@ class StepCheckout extends Component
         session()->forget('cart');
 
         // Opcional: enviar email, mostrar mensaje, redirigir, etc.
-        session()->flash('message', '¡Tu pedido ha sido procesado con éxito!');
+        session()->flash('message', __('store.orden_exito'));
 
 
         $invoice= new Invoice();
           $invoice->order_id = $order->id;
           $invoice->issued_date = date('Y-m-d');
           $invoice->total_amount = $order->total; // o calcula según tus reglas
+
+          $invoice->coupon_code = $order->coupon_code ?? null; // Guarda el cupón en factura
+          $invoice->discount_amount = $order->discount_amount ?? null;
+
+
             $invoice->save();
 
 

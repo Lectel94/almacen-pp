@@ -32,10 +32,10 @@ return new class extends Migration
             $table->decimal('markup, 10, 2')->nullable();
 
 
-            $table->foreign('warehouse_id')->references('id')->on('warehouses')->onDelete('cascade')->nullable();
-            $table->foreign('category_id')->references('id')->on('categories')->onDelete('cascade')->nullable();
-            $table->foreign('variant_id')->references('id')->on('variants')->onDelete('cascade')->nullable();
-            $table->foreign('vendor_id')->references('id')->on('vendors')->onDelete('cascade')->nullable();
+            $table->foreign('warehouse_id')->references('id')->on('warehouses')->onDelete('set null')->nullable();
+            $table->foreign('category_id')->references('id')->on('categories')->onDelete('set null')->nullable();
+            $table->foreign('variant_id')->references('id')->on('variants')->onDelete('set null')->nullable();
+            $table->foreign('vendor_id')->references('id')->on('vendors')->onDelete('set null')->nullable();
             $table->timestamps();
         });
     }

@@ -11,6 +11,42 @@
                         </a>
                     </div>
 
+                    <!-- Notificaciones -->
+
+                    <!-- Solo mostrar si el usuario actual es ADMIN -->
+
+                    @livewire('admin-milestone-notifier')
+
+
+                    @if(session('low_stock_count'))
+
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function() {
+                        Swal.fire({
+                            icon: 'warning',
+                            title: "{{ __('store.productos_stock_bajo') }}",
+                            html: "{{ __('store.hay') }} <strong>{{ session('low_stock_count') }}</strong> {{ __('store.stock_bajo') }}.",
+                            showCancelButton: true,
+                            confirmButtonText: "{{ __('store.ver_productos') }}",
+                            cancelButtonText: "{{ __('store.btn_cerrar') }}",
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                window.location.href = '{{ route("admin-alert-stock") }}';
+                            }
+                        });
+
+                        // Aquí eliminamos la variable para que no vuelva a mostrarse en recarga
+                        fetch("{{ route('clear-stock-alert') }}", {
+                            method: 'POST',
+                            headers: {
+                                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                                'Content-Type': 'application/json',
+                            },
+                        });
+                    });
+                    </script>
+                    @endif
+
                     <!-- Navigation Links -->
                     <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                         {{-- <x-nav-link href="{{ route('dashboard') }}" :active="request()->routeIs('dashboard')">
@@ -18,47 +54,110 @@
                         </x-nav-link> --}}
 
 
-
+                        @hasanyrole('Admin|Vendedor|Almacen')
                         <x-nav-link href="{{ route('admin') }}" :active="request()->routeIs('admin')">
                             {{ __('Admin') }}
                         </x-nav-link>
+                        @endrole
 
-                        <x-nav-link href="{{ route('admin-users') }}" :active="request()->routeIs('admin-users')">
-                            {{ __('Users') }}
+                        @hasanyrole('Admin')
+
+                        <x-nav-link href="{{ route('admin-roles') }}" :active="request()->routeIs('admin-roles')">
+                            {{ __('store.roles') }}
                         </x-nav-link>
+
+                        <x-nav-link href="{{ route('admin.simple-audit.index') }}"
+                            :active="request()->routeIs('admin-roles')">
+                            <i class="fas fa-clipboard-check"></i>
+                            <span>Auditoría de Stock</span>
+                        </x-nav-link>
+
+
+
+
+                        @endrole
+                        @hasanyrole('Admin|Vendedor')
+                        <x-nav-link href="{{ route('admin-users') }}" :active="request()->routeIs('admin-users')">
+                            {{ __('store.usuarios') }}
+                        </x-nav-link>
+                        @endrole
+
+                        @hasanyrole('Admin')
+
+                        {{-- <x-nav-link href="{{ route('admin-reviews') }}"
+                            :active="request()->routeIs('admin-reviews')">
+                            {{ __('store.reviews') }}
+                        </x-nav-link> --}}
+
+
+                        <x-nav-link href="{{ route('admin.audit-logs') }}" :active="request()->routeIs('admin-roles')">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            {{ __('store.auditoria') }}
+                        </x-nav-link>
+
+
+                        @endrole
+
+
+                        @hasanyrole('Admin|Almacen')
 
                         <x-nav-link href="{{ route('admin-warehouse') }}"
                             :active="request()->routeIs('admin-warehouse')">
-                            {{ __('Warehouse') }}
+                            {{ __('store.warehouses') }}
                         </x-nav-link>
 
                         <x-nav-link href="{{ route('admin-vendor') }}" :active="request()->routeIs('admin-vendor')">
-                            {{ __('Vendors') }}
+                            {{ __('store.vendors') }}
                         </x-nav-link>
 
                         <x-nav-link href="{{ route('admin-category') }}" :active="request()->routeIs('admin-category')">
-                            {{ __('Categories') }}
+                            {{ __('store.categorys') }}
                         </x-nav-link>
 
                         <x-nav-link href="{{ route('admin-variant') }}" :active="request()->routeIs('admin-variant')">
-                            {{ __('Variants') }}
+                            {{ __('store.variantes') }}
                         </x-nav-link>
 
                         <x-nav-link href="{{ route('admin-product') }}" :active="request()->routeIs('admin-product')">
-                            {{ __('Products') }}
+                            {{ __('store.productos') }}
                         </x-nav-link>
 
-                        <x-nav-link href="{{ route('admin-coupon') }}" :active="request()->routeIs('admin-coupon')">
-                            {{ __('Coupons') }}
-                        </x-nav-link>
+                        @php
 
-                        <x-nav-link href="{{ route('admin-order') }}" :active="request()->routeIs('admin-order')">
-                            {{ __('Orders') }}
-                        </x-nav-link>
+                        $lowStockCount = App\Models\Product::whereColumn('stock', '<=', 'min_stock' )->where('active',
+                            1)->count();
+                            @endphp
 
-                        <x-nav-link href="{{ route('admin-invoice') }}" :active="request()->routeIs('admin-invoice')">
-                            {{ __('Invoices') }}
-                        </x-nav-link>
+                            <x-nav-link href="{{ route('admin-alert-stock') }}"
+                                :active="request()->routeIs('admin-alert-stock')">
+                                {{ __('store.alert_stock') }}
+                                @if($lowStockCount > 0)
+                                <span
+                                    class="py-1 ml-2 text-xs font-semibold text-white bg-red-600 rounded-full shadow-lg ">
+                                    {{ $lowStockCount }}
+                                </span>
+                                @endif
+                            </x-nav-link>
+
+                            <x-nav-link href="{{ route('admin-coupon') }}" :active="request()->routeIs('admin-coupon')">
+                                {{ __('store.cupones') }}
+                            </x-nav-link>
+                            @endrole
+
+
+                            @hasanyrole('Admin|Vendedor|Almacen')
+                            <x-nav-link href="{{ route('admin-order') }}" :active="request()->routeIs('admin-order')">
+                                {{ __('store.ordenes') }}
+                            </x-nav-link>
+
+                            <x-nav-link href="{{ route('admin-invoice') }}"
+                                :active="request()->routeIs('admin-invoice')">
+                                {{ __('store.invoices') }}
+                            </x-nav-link>
+                            @endrole
 
 
                     </div>
@@ -68,6 +167,14 @@
 
 
                 <div class="hidden sm:flex sm:items-center sm:ms-6">
+
+                    @auth
+                    @if(auth()->user()->hasRole('Admin'))
+                    <livewire:notification-bell />
+                    @endif
+                    @endauth
+
+
                     <!-- Teams Dropdown -->
                     @if (Laravel\Jetstream\Jetstream::hasTeamFeatures())
                     <div class="relative ms-3">
@@ -129,6 +236,32 @@
                     --}}
 
 
+                    <style>
+                        /* En un archivo CSS o en la sección de estilos */
+                        .flag-img {
+                            transition: filter 0.3s;
+                        }
+
+                        .flag-img.grayscale {
+                            filter: grayscale(100%);
+                        }
+
+                        .flag-img.grayscale:hover {
+                            filter: none;
+                        }
+                    </style>
+
+                    <div style="display: flex; gap: 10px;padding-left: 5px;">
+                        <a href="{{ route('change-lang', ['lang' => 'es']) }}" style="display:inline-block;">
+                            <img src="{{ asset('banderas/es.png') }}" alt="Español" width="24" height="16"
+                                class="flag-img {{ app()->getLocale() != 'es' ? 'grayscale' : '' }}">
+                        </a>
+                        <a href="{{ route('change-lang', ['lang' => 'en']) }}" style="display:inline-block;">
+                            <img src="{{ asset('banderas/en.png') }}" alt="English" width="24" height="16"
+                                class="flag-img {{ app()->getLocale() != 'en' ? 'grayscale' : '' }}">
+                        </a>
+                    </div>
+
                     <!-- Settings Dropdown -->
                     <div class="relative ms-3">
 
@@ -160,13 +293,14 @@
                             </x-slot>
 
                             <x-slot name="content">
+                                {{--
                                 <!-- Account Management -->
                                 <div class="block px-4 py-2 text-xs text-gray-400">
                                     {{ __('Manage Account') }}
-                                </div>
+                                </div> --}}
 
                                 <x-dropdown-link href="{{ route('profile.show') }}">
-                                    {{ __('Profile') }}
+                                    {{ __('store.perfil') }}
                                 </x-dropdown-link>
 
                                 @if (Laravel\Jetstream\Jetstream::hasApiFeatures())
@@ -182,7 +316,7 @@
                                     @csrf
 
                                     <x-dropdown-link href="{{ route('logout') }}" @click.prevent="$root.submit();">
-                                        {{ __('Log Out') }}
+                                        {{ __('store.cerrar_sesion') }}
                                     </x-dropdown-link>
                                 </form>
                             </x-slot>
@@ -192,6 +326,25 @@
 
                 <!-- Hamburger -->
                 <div class="flex items-center -me-2 sm:hidden">
+
+                    @auth
+                    @if(auth()->user()->hasRole('Admin'))
+                    <livewire:notification-bell />
+                    @endif
+                    @endauth
+
+                    <div style="display: flex; gap: 10px;">
+                        <a href="{{ route('change-lang', ['lang' => 'es']) }}" style="display:inline-block;">
+                            <img src="{{ asset('banderas/es.png') }}" alt="Español" width="24" height="16"
+                                class="flag-img {{ app()->getLocale() != 'es' ? 'grayscale' : '' }}">
+                        </a>
+                        <a href="{{ route('change-lang', ['lang' => 'en']) }}" style="display:inline-block;">
+                            <img src="{{ asset('banderas/en.png') }}" alt="English" width="24" height="16"
+                                class="flag-img {{ app()->getLocale() != 'en' ? 'grayscale' : '' }}">
+                        </a>
+                    </div>
+
+
                     <button @click="open = ! open"
                         class="inline-flex items-center justify-center p-2 text-gray-400 transition duration-150 ease-in-out rounded-md hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500">
                         <svg class="size-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
@@ -220,50 +373,78 @@
 
 
 
+                @hasanyrole('Admin|Vendedor|Almacen')
                 <x-responsive-nav-link href="{{ route('admin') }}" :active="request()->routeIs('admin')">
                     {{ __('Admin') }}
                 </x-responsive-nav-link>
+                @endrole
 
-                <x-responsive-nav-link href="{{ route('admin-users') }}" :active="request()->routeIs('admin-users')">
-                    {{ __('Users') }}
+
+                @hasanyrole('Admin')
+                <x-responsive-nav-link href="{{ route('admin-roles') }}" :active="request()->routeIs('admin-roles')">
+                    {{ __('store.roles') }}
                 </x-responsive-nav-link>
 
+                <x-responsive-nav-link href="{{ route('admin-users') }}" :active="request()->routeIs('admin-users')">
+                    {{ __('store.usuarios') }}
+                </x-responsive-nav-link>
+                @endrole
+
+                @hasanyrole('Admin|Almacen')
                 <x-responsive-nav-link href="{{ route('admin-warehouse') }}"
                     :active="request()->routeIs('admin-warehouse')">
-                    {{ __('Warehouse') }}
+                    {{ __('store.warehouses') }}
                 </x-responsive-nav-link>
 
                 <x-responsive-nav-link href="{{ route('admin-vendor') }}" :active="request()->routeIs('admin-vendor')">
-                    {{ __('Vendors') }}
+                    {{ __('store.vendors') }}
                 </x-responsive-nav-link>
 
                 <x-responsive-nav-link href="{{ route('admin-category') }}"
                     :active="request()->routeIs('admin-category')">
-                    {{ __('Categorias') }}
+                    {{ __('store.categorys') }}
                 </x-responsive-nav-link>
 
                 <x-responsive-nav-link href="{{ route('admin-variant') }}"
                     :active="request()->routeIs('admin-variant')">
-                    {{ __('Variants') }}
+                    {{ __('store.variantes') }}
                 </x-responsive-nav-link>
 
                 <x-responsive-nav-link href="{{ route('admin-product') }}"
                     :active="request()->routeIs('admin-product')">
-                    {{ __('Productos') }}
+                    {{ __('store.productos') }}
                 </x-responsive-nav-link>
+
+
+
+                <x-responsive-nav-link href="{{ route('admin-alert-stock') }}"
+                    :active="request()->routeIs('admin-alert-stock')">
+                    {{ __('store.alert_stock') }}
+                    @if($lowStockCount > 0)
+                    <span class="py-1 ml-2 text-xs font-semibold text-white bg-red-600 rounded-full shadow-lg ">
+                        {{ $lowStockCount }}
+                    </span>
+                    @endif
+                </x-responsive-nav-link>
+
+
 
                 <x-responsive-nav-link href="{{ route('admin-coupon') }}" :active="request()->routeIs('admin-coupon')">
-                    {{ __('Coupons') }}
+                    {{ __('store.cupones') }}
                 </x-responsive-nav-link>
 
+                @endrole
+
+                @hasanyrole('Admin|Vendedor|Almacen')
                 <x-responsive-nav-link href="{{ route('admin-order') }}" :active="request()->routeIs('admin-order')">
-                    {{ __('Pedidos') }}
+                    {{ __('store.ordenes') }}
                 </x-responsive-nav-link>
 
                 <x-responsive-nav-link href="{{ route('admin-invoice') }}"
                     :active="request()->routeIs('admin-invoice')">
-                    {{ __('Facturas') }}
+                    {{ __('store.invoices') }}
                 </x-responsive-nav-link>
+                @endrole
 
             </div>
 
@@ -287,7 +468,7 @@
                     <!-- Account Management -->
                     <x-responsive-nav-link href="{{ route('profile.show') }}"
                         :active="request()->routeIs('profile.show')">
-                        {{ __('Profile') }}
+                        {{ __('store.perfil') }}
                     </x-responsive-nav-link>
 
                     @if (Laravel\Jetstream\Jetstream::hasApiFeatures())
@@ -302,7 +483,7 @@
                         @csrf
 
                         <x-responsive-nav-link href="{{ route('logout') }}" @click.prevent="$root.submit();">
-                            {{ __('Log Out') }}
+                            {{ __('store.cerrar_sesion') }}
                         </x-responsive-nav-link>
                     </form>
 
@@ -345,23 +526,3 @@
         </div>
     </nav>
 </div>
-
-{{-- <script>
-    document.addEventListener('DOMContentLoaded', () => {
-
-        // Escucha el evento personalizado para actualizar el contador
-        document.addEventListener('updateCartCount', event => {
-
-            // Busca la variable de Alpine y actualiza
-            if (window.Alpine) {
-
-                const el = document.querySelector('[x-data]');
-
-                if (el && el.__x) {
-                    el._x.getUnboundData().cartCount = event.detail;
-                    //el.__x.getReactiveSeat('cartCount').value = event.detail;
-                }
-            }
-        });
-    });
-</script> --}}

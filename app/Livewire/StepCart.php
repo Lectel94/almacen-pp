@@ -40,7 +40,7 @@ class StepCart extends Component
                 $product = $item['product'];
                 $quantity = $item['quantity'];
                 if ($product->stock < $quantity) {
-                    $messages[] = "El producto {$product->name} solo tiene {$product->stock} unidades disponibles.";
+                    $messages[] = __('store.el_producto').$product->name. __('store.solo_tiene'). $product->stock. __('store.u_disponibles');
                 }
             }
 
@@ -64,7 +64,7 @@ class StepCart extends Component
                     $product = Product::find($item['product_id']);
                     if ($product && $product->stock < $item['quantity']) {
                         $canProceed = false;
-                        $messages[] = "El producto {$product->name} solo tiene {$product->stock} unidades disponibles.";
+                        $messages[] = __('store.el_producto').$product->name. __('store.solo_tiene'). $product->stock. __('store.u_disponibles');
                     }
                 }
 
@@ -136,28 +136,56 @@ class StepCart extends Component
             })->first();
 
         if ($coupon) {
-            $this->appliedCoupon = $coupon;
+            if (!$coupon->isValidFor(auth()->user(), $this->subtotal)) {
+                session()->flash('error', __('store.cupon_incorrecto'));
+                $this->discountAmount = 0;
+                $this->appliedCoupon = null;
+                session()->forget('coupon_discount');
+            }else{
+                $this->appliedCoupon = $coupon;
 
-            if ($coupon->is_percentage) {
-                $this->discountAmount = ($this->subtotal * $coupon->discount_amount) / 100;
-            } else {
-                $this->discountAmount = $coupon->discount_amount;
+                if ($coupon->is_percentage) {
+                    $this->discountAmount = ($this->subtotal * $coupon->discount_amount) / 100;
+                } else {
+                    $this->discountAmount = $coupon->discount_amount;
+                }
+
+                // Guardar en sesión
+                session()->put('coupon_discount', [
+                    'code' => $coupon->code,
+                    'amount' => $this->discountAmount,
+                    'is_percentage' => $coupon->is_percentage,
+                ]);
+
             }
 
-            // Guardar en sesión
-            session()->put('coupon_discount', [
-                'code' => $coupon->code,
-                'amount' => $this->discountAmount,
-                'is_percentage' => $coupon->is_percentage,
-            ]);
         } else {
-            session()->flash('error', 'Código de cupón inválido o expirado.');
+            session()->flash('error', __('store.cupon_incorrecto'));
             $this->discountAmount = 0;
             $this->appliedCoupon = null;
             session()->forget('coupon_discount');
         }
         $this->calculateTotal(); // actualiza total
     }
+
+    /* public function applyCoupon()
+    {
+        $this->validate(['couponCode' => 'required|string']);
+
+        $coupon = Coupon::where('code', $this->couponCode)->first();
+
+        if (!$coupon || !$coupon->isValidFor(auth()->user(), $this->subtotal)) {
+            $this->addError('couponCode', 'Cupón no válido o ha expirado');
+            return;
+        }
+
+        $this->appliedCoupon = $coupon;
+        $this->discount = $coupon->is_percentage
+            ? $this->subtotal * ($coupon->discount_amount / 100)
+            : $coupon->discount_amount;
+
+        $this->emit('couponApplied', 'Cupón aplicado correctamente');
+    } */
 
     // Elimina cupón
     public function removeCoupon()
@@ -174,7 +202,8 @@ class StepCart extends Component
     {
         $total = 0;
         foreach ($this->cartItemsAux as $item) {
-            $total += $item['product']->precio_por_rol * $item['quantity'];
+            //$total += $item['product']->precio_por_rol * $item['quantity'];
+            $total += number_format($item['product']->precio_por_rol,2,'.', '') * $item['quantity'];
         }
         $this->subtotal = $total;
     }
@@ -182,8 +211,25 @@ class StepCart extends Component
     // Calcula total final
     public function calculateTotal()
     {
-        $this->total = max(0, $this->subtotal + $this->shippingCost - $this->discountAmount);
+        //$this->total = max(0, $this->subtotal + $this->shippingCost - $this->discountAmount);
+        $this->total = number_format( ($this->subtotal + $this->shippingCost - number_format($this->discountAmount,2,'.', '')),2,'.', '');
     }
+
+
+    /* public function calculateTotal()
+    {
+        $this->total = number_format( ($this->subtotal + $this->shippingCost - number_format($this->discountAmount,2,'.', '')),2,'.', '');
+    }
+
+    public function calculateSubtotal()
+    {
+        $total = 0;
+        foreach ($this->cartItemsAux as $item) {
+            $total += number_format($this->PrecioProductoParaUsuario($item['product']),2,'.', '') * $item['quantity'];
+        }
+        $this->subtotal = $total;
+    } */
+
 
     // Eliminar del carrito
     public function removeFromCart($productId)
@@ -245,7 +291,7 @@ class StepCart extends Component
             $this->dispatch('updateCart');
 
             $this->dispatch('swal', [
-                'title' => trans('Cantidad no disponible en Stock'),
+                'title' => __('store.no_hay_stock'),
                 'icon' => 'warning',
                 'timer' => 4000,
                 'quantity' => $product->stock,

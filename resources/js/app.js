@@ -9,6 +9,7 @@ import './../../vendor/power-components/livewire-powergrid/dist/tailwind.css';
 import '@fortawesome/fontawesome-free/css/all.css';
 
 import flatpickr from "flatpickr";
+import 'slim-select/styles' // optional css import method
 
 
 
